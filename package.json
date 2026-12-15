@@ -1,0 +1,23 @@
+{
+  "name": "biblioteca-ueea",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistema web para la gestión de la biblioteca de la Unidad Educativa Ecuatoriana Austriaca",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test --test-concurrency=1",
+    "db:init": "node scripts/inicializar.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0"
+  }
+}

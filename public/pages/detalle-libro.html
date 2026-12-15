@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta la ficha pública de un libro de la Biblioteca UEEA: autor, categoría, descripción y disponibilidad.">
+  <meta name="theme-color" content="#030816">
+  <title>Ficha del libro | Biblioteca UEEA</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-biblioteca.svg">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navegacion.css">
+  <link rel="stylesheet" href="/css/libros.css">
+  <link rel="stylesheet" href="/css/detalle.css">
+  <script type="module" src="/js/navegacion.js"></script>
+  <script type="module" src="/js/detalle-libro.js"></script>
+</head>
+<body data-page="detalle">
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera" data-cabecera data-menu-abierto="false">
+    <div class="cabecera__interior contenedor">
+      <a class="marca" href="/" aria-label="Biblioteca UEEA, ir al inicio">
+        <img class="marca__icono" src="/img/logo-biblioteca.svg" alt="" width="41" height="41">
+        <span class="marca__texto">
+          <strong>Biblioteca</strong>
+          <span>UEEA</span>
+        </span>
+      </a>
+
+      <button class="menu-boton" type="button" data-menu-boton aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-boton__lineas" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="sr-only" data-menu-texto>Abrir menú</span>
+      </button>
+
+      <nav class="navegacion" id="menu-principal" aria-label="Navegación principal" data-menu>
+        <ul class="navegacion__lista">
+          <li><a class="navegacion__enlace" href="/">Inicio</a></li>
+          <li><a class="navegacion__enlace" href="/pages/catalogo" aria-current="page">Catálogo</a></li>
+          <li><a class="navegacion__enlace" href="/#prestamos">Préstamos</a></li>
+        </ul>
+        <a class="boton boton--pequeno" href="/pages/catalogo">
+          Explorar catálogo
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="detalle-heroe">
+      <div class="contenedor">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="/">Inicio</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <a href="/pages/catalogo">Catálogo</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page" data-miga-titulo>Ficha del libro</span>
+        </nav>
+      </div>
+    </div>
+
+    <section class="detalle" aria-label="Ficha del libro">
+      <div class="contenedor">
+        <div class="detalle__cargando" data-cargando aria-hidden="true">
+          <div class="esqueleto detalle__esqueleto-portada"></div>
+          <div class="detalle__esqueleto-info">
+            <span class="esqueleto detalle__esqueleto-chip"></span>
+            <span class="esqueleto detalle__esqueleto-titulo"></span>
+            <span class="esqueleto detalle__esqueleto-titulo--corto"></span>
+            <span class="esqueleto detalle__esqueleto-autor"></span>
+            <span class="esqueleto detalle__esqueleto-bloque"></span>
+            <span class="esqueleto detalle__esqueleto-parrafo"></span>
+            <span class="esqueleto detalle__esqueleto-bloque"></span>
+          </div>
+        </div>
+
+        <article class="detalle__rejilla" data-contenido hidden>
+          <div class="detalle__portada">
+            <div class="detalle__portada-marco">
+              <img data-portada src="/img/portada-provisional.svg" alt="" width="600" height="900" decoding="async">
+            </div>
+            <div class="detalle__portada-pie">
+              <span>Código del libro</span>
+              <strong data-portada-codigo>—</strong>
+            </div>
+          </div>
+
+          <div class="detalle__info">
+            <a class="chip chip--categoria detalle__categoria" href="/pages/catalogo" data-categoria>Categoría</a>
+            <h1 data-titulo>Cargando título…</h1>
+            <p class="detalle__autor" data-autor>—</p>
+
+            <dl class="detalle__meta">
+              <div class="detalle__dato">
+                <dt>Editorial</dt>
+                <dd data-editorial>—</dd>
+              </div>
+              <div class="detalle__dato">
+                <dt>Año de publicación</dt>
+                <dd data-anio>—</dd>
+              </div>
+              <div class="detalle__dato">
+                <dt>Código</dt>
+                <dd data-codigo>—</dd>
+              </div>
+              <div class="detalle__dato">
+                <dt>Categoría</dt>
+                <dd data-categoria-nombre>—</dd>
+              </div>
+            </dl>
+
+            <section class="detalle__descripcion" aria-labelledby="titulo-descripcion">
+              <h2 id="titulo-descripcion">Sobre este libro</h2>
+              <p data-descripcion>—</p>
+            </section>
+
+            <div class="disponibilidad" data-disponibilidad>
+              <div class="disponibilidad__cifra">
+                <span data-disponibles>0</span>
+                <small data-disponibles-etiqueta>disponibles</small>
+              </div>
+              <div>
+                <p class="disponibilidad__texto">
+                  <strong data-disponibilidad-titulo>Comprobando disponibilidad…</strong>
+                  <span data-disponibilidad-detalle>Consultando los ejemplares de este título.</span>
+                </p>
+                <p class="disponibilidad__nota">
+                  Solicita el préstamo en la biblioteca. Lleva el código
+                  <strong data-disponibilidad-codigo>—</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div class="detalle__acciones">
+              <a class="boton" href="/pages/catalogo">Volver al catálogo</a>
+              <a class="boton boton--secundario" href="/#prestamos">Cómo funciona el préstamo</a>
+            </div>
+          </div>
+        </article>
+
+        <div class="estado-error panel" data-error hidden>
+          <span class="estado-error__icono" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 8v5"></path>
+              <path d="M12 16h.01"></path>
+            </svg>
+          </span>
+          <h2 data-error-titulo>No pudimos cargar la ficha</h2>
+          <p data-error-texto>Revisa tu conexión e inténtalo de nuevo.</p>
+          <div class="acciones">
+            <button class="boton boton--pequeno" type="button" data-reintentar hidden>Reintentar</button>
+            <a class="boton boton--secundario boton--pequeno" href="/pages/catalogo">Volver al catálogo</a>
+          </div>
+        </div>
+
+        <noscript>
+          <div class="aviso">
+            <p>La ficha del libro necesita JavaScript para cargar la información del catálogo.</p>
+          </div>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="relacionados" data-relacionados hidden aria-labelledby="titulo-relacionados">
+      <div class="contenedor">
+        <div class="relacionados__cabecera">
+          <div>
+            <p class="etiqueta">Sigue explorando</p>
+            <h2 id="titulo-relacionados">También te puede interesar</h2>
+            <p>Otros títulos de la misma categoría.</p>
+          </div>
+          <a class="enlace-flecha" href="/pages/catalogo">Ver todo el catálogo <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="rejilla-libros" data-relacionados-lista></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__interior">
+        <div class="pie__marca">
+          <a class="marca" href="/" aria-label="Biblioteca UEEA, ir al inicio">
+            <img class="marca__icono" src="/img/logo-biblioteca.svg" alt="" width="41" height="41">
+            <span class="marca__texto">
+              <strong>Biblioteca</strong>
+              <span>UEEA</span>
+            </span>
+          </a>
+          <p>Un espacio para descubrir, aprender y compartir el placer de la lectura en la Unidad Educativa Ecuatoriana Austriaca.</p>
+        </div>
+
+        <div>
+          <p class="pie__titulo">Explorar</p>
+          <ul class="pie__lista">
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/pages/catalogo">Catálogo</a></li>
+            <li><a href="/#prestamos">Reglas de préstamo</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="pie__titulo">La biblioteca</p>
+          <ul class="pie__lista">
+            <li><span>Unidad Educativa Ecuatoriana Austriaca</span></li>
+            <li><span>Colección escolar y juvenil</span></li>
+            <li><span>Consulta abierta, sin registro</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie__base">
+        <p>© <span data-anio>2026</span> Biblioteca UEEA. Hecha para acompañar la lectura.</p>
+        <span class="pie__estado">Sistema bibliotecario en línea</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

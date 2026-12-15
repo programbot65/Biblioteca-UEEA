@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#030816">
+  <title>Página no encontrada | Biblioteca UEEA</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-biblioteca.svg">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navegacion.css">
+  <script type="module" src="/js/navegacion.js"></script>
+</head>
+<body data-page="error">
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera" data-cabecera data-menu-abierto="false">
+    <div class="cabecera__interior contenedor">
+      <a class="marca" href="/" aria-label="Biblioteca UEEA, ir al inicio">
+        <img class="marca__icono" src="/img/logo-biblioteca.svg" alt="" width="41" height="41">
+        <span class="marca__texto">
+          <strong>Biblioteca</strong>
+          <span>UEEA</span>
+        </span>
+      </a>
+
+      <button class="menu-boton" type="button" data-menu-boton aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-boton__lineas" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="sr-only" data-menu-texto>Abrir menú</span>
+      </button>
+
+      <nav class="navegacion" id="menu-principal" aria-label="Navegación principal" data-menu>
+        <ul class="navegacion__lista">
+          <li><a class="navegacion__enlace" href="/">Inicio</a></li>
+          <li><a class="navegacion__enlace" href="/pages/catalogo">Catálogo</a></li>
+          <li><a class="navegacion__enlace" href="/#prestamos">Préstamos</a></li>
+        </ul>
+        <a class="boton boton--pequeno" href="/pages/catalogo">
+          Explorar catálogo
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <div class="contenedor error-pagina">
+      <div class="error-pagina__codigo" aria-hidden="true">404</div>
+      <p class="etiqueta">Fuera de catálogo</p>
+      <h1>Esta página no existe</h1>
+      <p>
+        La dirección que abriste no está disponible o fue movida. No te preocupes:
+        tu próxima lectura sigue esperando en el catálogo.
+      </p>
+      <div class="acciones">
+        <a class="boton" href="/">Volver al inicio</a>
+        <a class="boton boton--secundario" href="/pages/catalogo">Ir al catálogo</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__base">
+        <p>© <span data-anio>2026</span> Biblioteca UEEA. Hecha para acompañar la lectura.</p>
+        <span class="pie__estado">Sistema bibliotecario en línea</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

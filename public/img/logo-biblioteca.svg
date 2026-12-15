@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="titulo-logo">
+  <title id="titulo-logo">Logotipo de la Biblioteca UEEA</title>
+  <defs>
+    <linearGradient id="logo-fondo" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0b1b3d"/>
+      <stop offset="0.55" stop-color="#111a45"/>
+      <stop offset="1" stop-color="#0a2b44"/>
+    </linearGradient>
+    <linearGradient id="logo-borde" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#67e8f9"/>
+      <stop offset="0.55" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="logo-hoja" x1="16" y1="22" x2="48" y2="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e0f2fe"/>
+      <stop offset="1" stop-color="#a5b4fc"/>
+    </linearGradient>
+  </defs>
+  <rect x="2.5" y="2.5" width="59" height="59" rx="16" fill="url(#logo-fondo)" stroke="url(#logo-borde)" stroke-width="1.5"/>
+  <path d="M16 23.5c5.2-2.2 10.4-2 16 1.8v21.4c-5.6-3.8-10.8-4-16-1.8V23.5Z" fill="none" stroke="url(#logo-hoja)" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M48 23.5c-5.2-2.2-10.4-2-16 1.8v21.4c5.6-3.8 10.8-4 16-1.8V23.5Z" fill="none" stroke="url(#logo-hoja)" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M32 25.3v21.4" stroke="url(#logo-borde)" stroke-width="1.7" stroke-linecap="round"/>
+  <circle cx="32" cy="15.2" r="2.1" fill="#67e8f9"/>
+  <path d="M32 7.8v3.1M32 19.5v3.1M24.6 15.2h3.1M36.3 15.2h3.1M26.8 10l2.2 2.2M35 18.2l2.2 2.2M37.2 10 35 12.2M29 18.2l-2.2 2.2" stroke="#c4b5fd" stroke-width="1.1" stroke-linecap="round"/>
+</svg>

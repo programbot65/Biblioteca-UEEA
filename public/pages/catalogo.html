@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Consulta todos los títulos de la Biblioteca UEEA. Busca por título, autor o código y filtra por categoría y disponibilidad.">
+  <meta name="theme-color" content="#030816">
+  <title>Catálogo | Biblioteca UEEA</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-biblioteca.svg">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navegacion.css">
+  <link rel="stylesheet" href="/css/libros.css">
+  <link rel="stylesheet" href="/css/catalogo.css">
+  <script type="module" src="/js/navegacion.js"></script>
+  <script type="module" src="/js/catalogo.js"></script>
+</head>
+<body data-page="catalogo">
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera" data-cabecera data-menu-abierto="false">
+    <div class="cabecera__interior contenedor">
+      <a class="marca" href="/" aria-label="Biblioteca UEEA, ir al inicio">
+        <img class="marca__icono" src="/img/logo-biblioteca.svg" alt="" width="41" height="41">
+        <span class="marca__texto">
+          <strong>Biblioteca</strong>
+          <span>UEEA</span>
+        </span>
+      </a>
+
+      <button class="menu-boton" type="button" data-menu-boton aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-boton__lineas" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="sr-only" data-menu-texto>Abrir menú</span>
+      </button>
+
+      <nav class="navegacion" id="menu-principal" aria-label="Navegación principal" data-menu>
+        <ul class="navegacion__lista">
+          <li><a class="navegacion__enlace" href="/">Inicio</a></li>
+          <li><a class="navegacion__enlace" href="/pages/catalogo" aria-current="page">Catálogo</a></li>
+          <li><a class="navegacion__enlace" href="/#prestamos">Préstamos</a></li>
+        </ul>
+        <a class="boton boton--pequeno" href="/pages/catalogo">
+          Explorar catálogo
+          <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="catalogo-heroe" aria-labelledby="titulo-catalogo">
+      <div class="contenedor">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="/">Inicio</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Catálogo</span>
+        </nav>
+        <p class="etiqueta">Catálogo público</p>
+        <h1 id="titulo-catalogo">Encuentra tu <span class="texto-degradado">próxima lectura</span></h1>
+        <p class="catalogo-heroe__descripcion">
+          Explora todos los títulos de la Biblioteca UEEA. Busca por título, autor o código,
+          filtra por categoría y revisa la disponibilidad de cada ejemplar.
+        </p>
+      </div>
+    </section>
+
+    <section class="catalogo-contenido" aria-label="Resultados del catálogo">
+      <div class="contenedor">
+        <form class="filtros panel" data-form-filtros action="/pages/catalogo" method="get" role="search">
+          <div class="filtros__campos">
+            <div class="campo">
+              <label for="filtro-q">Buscar</label>
+              <div class="campo-con-icono">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="m20 20-3.5-3.5"></path>
+                </svg>
+                <input id="filtro-q" name="q" type="search" maxlength="100" placeholder="Título, autor o código…" autocomplete="off" data-filtro-q>
+              </div>
+            </div>
+
+            <div class="campo">
+              <label for="filtro-categoria">Categoría</label>
+              <select id="filtro-categoria" name="categoria" data-filtro-categoria>
+                <option value="">Todas las categorías</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="filtro-disponibilidad">Disponibilidad</label>
+              <select id="filtro-disponibilidad" name="disponibilidad" data-filtro-disponibilidad>
+                <option value="todas">Todos los títulos</option>
+                <option value="disponibles">Solo disponibles</option>
+              </select>
+            </div>
+
+            <div class="campo">
+              <label for="filtro-orden">Ordenar por</label>
+              <select id="filtro-orden" name="orden" data-filtro-orden>
+                <option value="titulo">Título (A–Z)</option>
+                <option value="autor">Autor (A–Z)</option>
+                <option value="recientes">Más recientes</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filtros__pie">
+            <p class="filtros__ayuda">La búsqueda no distingue tildes ni mayúsculas.</p>
+            <div class="filtros__acciones">
+              <button class="boton boton--pequeno" type="submit">Aplicar filtros</button>
+              <button class="boton boton--fantasma boton--pequeno" type="button" data-limpiar>Limpiar filtros</button>
+            </div>
+          </div>
+
+          <p class="filtros__error" data-error-categorias hidden>
+            No se pudieron cargar las categorías. Puedes buscar por texto y explorar todos los títulos.
+          </p>
+        </form>
+
+        <div class="catalogo__cabecera">
+          <p class="catalogo__resumen" data-resumen aria-live="polite">Cargando catálogo…</p>
+          <span class="chip chip--suave">Colección abierta</span>
+        </div>
+
+        <noscript>
+          <div class="aviso">
+            <p>El catálogo interactivo necesita JavaScript para cargar los títulos y aplicar los filtros.</p>
+          </div>
+        </noscript>
+
+        <div class="rejilla-libros catalogo__resultados" data-resultados aria-busy="true"></div>
+
+        <div class="estado-vacio panel" data-vacio hidden>
+          <span class="estado-vacio__icono" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-3.5-3.5"></path>
+              <path d="M8 11h6"></path>
+            </svg>
+          </span>
+          <h2 data-vacio-titulo>No encontramos coincidencias</h2>
+          <p data-vacio-texto>Prueba con otro título, autor o código, o quita algunos filtros para ampliar la búsqueda.</p>
+          <div class="acciones">
+            <button class="boton boton--pequeno" type="button" data-vacio-limpiar>Limpiar filtros</button>
+            <a class="boton boton--secundario boton--pequeno" href="/">Volver al inicio</a>
+          </div>
+        </div>
+
+        <div class="estado-error panel" data-error hidden>
+          <span class="estado-error__icono" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 8v5"></path>
+              <path d="M12 16h.01"></path>
+            </svg>
+          </span>
+          <h2>No pudimos cargar el catálogo</h2>
+          <p data-error-mensaje>Revisa tu conexión e inténtalo de nuevo.</p>
+          <div class="acciones">
+            <button class="boton boton--pequeno" type="button" data-reintentar>Reintentar</button>
+          </div>
+        </div>
+
+        <nav class="paginacion" data-paginacion aria-label="Paginación del catálogo" hidden></nav>
+      </div>
+    </section>
+
+    <template id="plantilla-esqueleto">
+      <div class="libro-card libro-card--esqueleto" aria-hidden="true">
+        <div class="esqueleto esqueleto--portada"></div>
+        <div class="libro-card__cuerpo">
+          <span class="esqueleto esqueleto--chip"></span>
+          <span class="esqueleto esqueleto--titulo"></span>
+          <span class="esqueleto esqueleto--titulo-corto"></span>
+          <span class="esqueleto esqueleto--linea"></span>
+          <span class="esqueleto esqueleto--pie"></span>
+        </div>
+      </div>
+    </template>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__interior">
+        <div class="pie__marca">
+          <a class="marca" href="/" aria-label="Biblioteca UEEA, ir al inicio">
+            <img class="marca__icono" src="/img/logo-biblioteca.svg" alt="" width="41" height="41">
+            <span class="marca__texto">
+              <strong>Biblioteca</strong>
+              <span>UEEA</span>
+            </span>
+          </a>
+          <p>Un espacio para descubrir, aprender y compartir el placer de la lectura en la Unidad Educativa Ecuatoriana Austriaca.</p>
+        </div>
+
+        <div>
+          <p class="pie__titulo">Explorar</p>
+          <ul class="pie__lista">
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/pages/catalogo">Catálogo</a></li>
+            <li><a href="/#prestamos">Reglas de préstamo</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="pie__titulo">La biblioteca</p>
+          <ul class="pie__lista">
+            <li><span>Unidad Educativa Ecuatoriana Austriaca</span></li>
+            <li><span>Colección escolar y juvenil</span></li>
+            <li><span>Consulta abierta, sin registro</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie__base">
+        <p>© <span data-anio>2026</span> Biblioteca UEEA. Hecha para acompañar la lectura.</p>
+        <span class="pie__estado">Sistema bibliotecario en línea</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,267 @@
+/* ============================================================
+   Tarjetas de libro y esqueletos compartidos
+   ============================================================ */
+
+.rejilla-libros {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.6rem);
+}
+
+.libro-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--borde);
+  border-radius: 1.05rem;
+  background:
+    linear-gradient(170deg, rgba(17, 33, 69, 0.72), rgba(6, 14, 32, 0.86));
+  box-shadow: var(--sombra-suave);
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+  animation: aparecer 420ms ease both;
+}
+
+.libro-card:hover {
+  border-color: rgba(103, 232, 249, 0.42);
+  box-shadow:
+    0 26px 60px rgba(2, 8, 24, 0.62),
+    0 0 0 1px rgba(103, 232, 249, 0.08),
+    0 0 50px rgba(34, 211, 238, 0.07);
+  transform: translateY(-6px);
+}
+
+.libro-card__portada {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(99, 102, 241, 0.22), transparent 65%),
+    #071127;
+}
+
+.libro-card__portada img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.libro-card:hover .libro-card__portada img {
+  transform: scale(1.04);
+}
+
+.libro-card__portada::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, transparent 62%, rgba(4, 10, 24, 0.35) 82%, rgba(4, 10, 24, 0.72) 100%),
+    linear-gradient(120deg, rgba(34, 211, 238, 0.06), transparent 35%, rgba(139, 92, 246, 0.08));
+  pointer-events: none;
+}
+
+.libro-card__cuerpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.42rem;
+  padding: 1rem 1.05rem 1.15rem;
+}
+
+.libro-card__categoria {
+  align-self: flex-start;
+  margin-bottom: 0.1rem;
+}
+
+.libro-card__titulo {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.018em;
+  line-height: 1.28;
+}
+
+.libro-card__titulo a {
+  color: var(--tinta);
+  text-decoration: none;
+}
+
+.libro-card__titulo a:hover {
+  color: var(--acento);
+}
+
+.libro-card__titulo a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.libro-card__autor {
+  margin: 0;
+  color: var(--tinta-suave);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.libro-card__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(148, 186, 255, 0.09);
+}
+
+.libro-card__ejemplares {
+  color: var(--tinta-tenue);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.libro-card__flecha {
+  position: absolute;
+  top: 0.8rem;
+  right: 0.8rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(3, 8, 22, 0.6);
+  color: var(--tinta);
+  font-size: 0.9rem;
+  opacity: 0;
+  transform: translateX(-4px);
+  backdrop-filter: blur(10px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.libro-card:hover .libro-card__flecha {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Los enlaces internos de la tarjeta no deben pisar el enlace extendido. */
+.libro-card a,
+.libro-card button {
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Esqueletos ---------- */
+
+.libro-card--esqueleto {
+  pointer-events: none;
+  animation: none;
+}
+
+.libro-card--esqueleto:hover {
+  border-color: var(--borde);
+  box-shadow: var(--sombra-suave);
+  transform: none;
+}
+
+.esqueleto--portada {
+  aspect-ratio: 2 / 3;
+  border-radius: 0;
+}
+
+.esqueleto--chip {
+  width: 42%;
+  height: 0.72rem;
+  margin-bottom: 0.25rem;
+}
+
+.esqueleto--titulo {
+  width: 88%;
+  height: 1.05rem;
+}
+
+.esqueleto--titulo-corto {
+  width: 58%;
+  height: 1.05rem;
+}
+
+.esqueleto--linea {
+  width: 46%;
+  height: 0.7rem;
+}
+
+.esqueleto--pie {
+  width: 100%;
+  height: 1.5rem;
+  margin-top: 0.55rem;
+}
+
+/* ---------- Rejillas específicas ---------- */
+
+.rejilla-libros--inicio {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 980px) {
+  .rejilla-libros--inicio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .rejilla-libros--inicio {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 540px) {
+  .rejilla-libros {
+    grid-template-columns: 1fr;
+  }
+
+  .libro-card {
+    display: grid;
+    grid-template-columns: 7.6rem minmax(0, 1fr);
+    min-height: 11.4rem;
+  }
+
+  .libro-card__portada {
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: 11.4rem;
+  }
+
+  .libro-card__portada::after {
+    background: linear-gradient(90deg, transparent 60%, rgba(4, 10, 24, 0.45) 100%);
+  }
+
+  .libro-card__cuerpo {
+    padding: 0.95rem 0.9rem;
+  }
+
+  .libro-card__titulo {
+    font-size: 1rem;
+  }
+
+  .libro-card__pie {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .libro-card__flecha {
+    display: none;
+  }
+
+  .libro-card:hover {
+    transform: none;
+  }
+}
