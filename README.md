@@ -2,7 +2,7 @@
 
 Sistema web para la gestión, búsqueda y consulta digital de los recursos bibliográficos de la biblioteca de la **Unidad Educativa Ecuatoriana Austriaca**.
 
-**Estado actual:** Etapa 3 en curso. La API pública del catálogo y las pruebas con base temporal ya funcionan. La página pública definitiva, el panel administrativo y los préstamos se construirán en las siguientes etapas.
+**Estado actual:** Etapa 3 en cierre. La API pública del catálogo, la interfaz pública (inicio, catálogo, ficha y 404) y 21 pruebas automáticas funcionan. El panel administrativo y los préstamos se construirán en las siguientes etapas.
 
 > **Continuidad del proyecto:** antes de retomar el trabajo o iniciar una conversación nueva, leer [`ESTADO_DEL_PROYECTO.md`](./ESTADO_DEL_PROYECTO.md). Allí están la etapa actual, lo que funciona, lo pendiente, las decisiones tomadas y la próxima tarea exacta.
 
@@ -27,7 +27,7 @@ No se necesita instalar un servidor de base de datos. SQLite funciona como un ar
 Abrir la terminal integrada de Visual Studio Code en la carpeta del proyecto:
 
 ```powershell
-cd "C:\Users\luisa\Downloads\Mi pag web\biblioteca-ueea"
+cd "C:\Users\I'm_Marxz\Desktop\Biblioteca-UEEA-main"
 npm.cmd install
 npm.cmd run db:init
 npm.cmd run dev
@@ -68,7 +68,9 @@ Después de eso, `npm` funcionará normalmente en PowerShell. Si no quieres modi
 
 | Dirección | Contenido |
 |---|---|
-| `http://127.0.0.1:3000` | Página provisional de inicio. |
+| `http://127.0.0.1:3000` | Página de inicio. |
+| `http://127.0.0.1:3000/pages/catalogo` | Catálogo público con búsqueda, filtros y paginación. |
+| `http://127.0.0.1:3000/pages/detalle-libro?id=1` | Ficha pública de un libro. |
 | `http://127.0.0.1:3000/api/salud` | Comprobación del servidor. |
 | `http://127.0.0.1:3000/api/inicio` | Cifras y reglas públicas del catálogo. |
 | `http://127.0.0.1:3000/api/categorias` | Categorías con títulos activos. |
@@ -87,13 +89,13 @@ El panel administrativo se habilitará en la Etapa 4, en `/admin`.
 - SQLite mediante `better-sqlite3`.
 - Esquema completo de la base de datos con relaciones, restricciones e índices.
 - Inicialización automática de la base y de las reglas de préstamo.
-- Página provisional de inicio y página 404.
+- Interfaz pública completa: inicio, navegación compartida, catálogo, ficha del libro y página 404.
 - Ruta `/api/salud`.
 - API pública del catálogo: inicio, categorías, libros, ficha y portada.
 - Búsqueda sin tildes, filtros por categoría y disponibilidad, orden y paginación.
-- Pruebas automáticas con una base SQLite temporal aislada.
+- Pruebas automáticas con una base SQLite temporal aislada (21 pruebas).
 
-Todavía **no hay** interfaz pública definitiva, panel administrativo, préstamos ni lector digital. La base real no tiene libros, estudiantes ni administrador.
+Todavía **no hay** panel administrativo, préstamos ni lector digital. La base real no tiene libros, estudiantes ni administrador.
 
 ---
 
@@ -102,12 +104,19 @@ Todavía **no hay** interfaz pública definitiva, panel administrativo, préstam
 ```text
 biblioteca-ueea/
 ├─ public/                  HTML, CSS y JavaScript del navegador
+│  ├─ index.html            Inicio
+│  ├─ 404.html              Página no encontrada
+│  ├─ pages/                Catálogo y ficha del libro
+│  ├─ css/                  Sistema de diseño y estilos por página
+│  ├─ js/                   Módulos del navegador
+│  └─ img/                  Logo y portada provisional
 ├─ src/                     Servidor, rutas, servicios y base de datos
 ├─ storage/                 Base de datos, portadas y PDF (no se publica)
 ├─ scripts/                 Inicialización y mantenimiento
 ├─ tests/                   Pruebas automáticas
 ├─ .env                     Configuración local (no se versiona)
 ├─ .env.example             Ejemplo de configuración
+├─ ESTADO_DEL_PROYECTO.md   Continuidad del proyecto
 ├─ package.json
 └─ README.md
 ```
@@ -204,4 +213,4 @@ Ejecutar `npm.cmd run db:init` y revisar que la carpeta `storage/` tenga permiso
 
 ## 11. Siguiente etapa
 
-**Etapa 3, segunda parte: diseño público definitivo.** La API del catálogo ya está lista. Se construirán la página de inicio, la navegación, el catálogo visual, la ficha del libro y la adaptación a celulares y computadoras. El detalle exacto está en `ESTADO_DEL_PROYECTO.md`, sección 11.
+**Cierre de la Etapa 3.** La interfaz pública ya está construida y las 21 pruebas pasan. Falta la revisión visual en móvil y tableta (390, 768 y 1024 px) por parte de la usuaria. Después sigue la **Etapa 4: administración** (login, panel y CRUD). El detalle exacto está en `ESTADO_DEL_PROYECTO.md`, sección 11.

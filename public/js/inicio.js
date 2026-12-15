@@ -25,14 +25,6 @@ const contenedorNovedades = document.querySelector('[data-novedades]');
 const vacioNovedades = document.querySelector('[data-novedades-vacio]');
 const errorNovedades = document.querySelector('[data-novedades-error]');
 const botonReintentarNovedades = document.querySelector('[data-reintentar-novedades]');
-const botonReintentarInicio = document.querySelector('[data-reintentar-inicio]');
-
-if (botonReintentarInicio) {
-  botonReintentarInicio.addEventListener('click', (evento) => {
-    evento.preventDefault();
-    cargarResumen();
-  });
-}
 
 function actualizarCifras(datos) {
   for (const [clave, elemento] of cifras) {

@@ -2,8 +2,8 @@
 
 **Última actualización:** 2026-12-15  
 **Ubicación del proyecto:** `C:\Users\I'm_Marxz\Desktop\Biblioteca-UEEA-main` (esta computadora; antes `C:\Users\luisa\Downloads\Mi pag web\biblioteca-ueea`)  
-**Estado del proyecto:** **EN CURSO — PAUSADO POR HOY (2026-12-14)**. Se conserva todo el trabajo; no se hace ninguna operación de Git.  
-**Etapa actual:** Etapa 3 — Diseño público, en cierre. La interfaz pública (inicio, navegación, catálogo, ficha y 404) está construida; la **interfaz de inicio sigue en revisión visual**.  
+**Estado del proyecto:** **EN CURSO (2026-12-15)**. Etapa 3 en cierre; avance guardado en GitHub (`programbot65/Biblioteca-UEEA`).  
+**Etapa actual:** Etapa 3 — Diseño público, en cierre. La interfaz pública (inicio, navegación, catálogo, ficha y 404) está construida y revisada en escritorio; queda la **revisión visual en móvil y tableta**.  
 **Última etapa completada:** Etapa 2 — Preparación del servidor y base de datos.  
 **Estado real:** el servidor, la base de datos, el esquema, la API pública del catálogo, la interfaz pública y **21 pruebas automáticas** funcionan. El panel administrativo, los préstamos y el lector digital todavía no existen. La base real sigue sin datos de libros, estudiantes ni administradores.
 
@@ -118,6 +118,11 @@ Se revisó el proyecto real antes de actualizar este documento. Resultado de la 
 - Se completó la revisión estática de la interfaz, la accesibilidad y la documentación. Los hallazgos (foco visible débil en campos, contraste del botón principal y del placeholder, anclas sin `scroll-margin-top`, enlace extendido de las tarjetas, código muerto menor) se comprueban en navegador al cerrar la Etapa 3.
 - La Etapa 3 sigue **en cierre**: revisión visual en navegador (390/768/1024 px), interacciones reales, accesibilidad y contraste, limpieza de `scripts/_ui-demo.mjs` y actualización de `README.md`.
 - No se avanzó a la Etapa 4.
+- Revisión en el navegador integrado (ancho de escritorio ≈1000 px): inicio, catálogo y ficha sin errores de consola, sin desborde horizontal y con datos de la base demo. Comprobados la búsqueda desde inicio, las categorías, los filtros, el orden, la paginación, atrás/adelante, el estado vacío y los cuatro casos de la ficha (id válido, inexistente, sin id e inválido), además de los relacionados.
+- Lighthouse: inicio 100/100/100, ficha 100/100/100 y catálogo 98 → 100 después de corregir el orden de encabezados.
+- Correcciones de accesibilidad: `h2` oculto en el catálogo, `:target { scroll-margin-top: 5rem }`, placeholder con opacidad 1 y eliminación de un selector muerto en `inicio.js`.
+- `npm.cmd test` después de las correcciones: **21/21 correctas**.
+- Git: repositorio local conectado a `https://github.com/programbot65/Biblioteca-UEEA.git` y avance subido.
 
 ---
 
@@ -659,6 +664,9 @@ No es obligatorio. El proyecto funciona con `npm.cmd`.
 | Desborde horizontal en la página de inicio por el pseudo-elemento `.novedades::before`. | Se aplicó `overflow: hidden` al contenedor y `overflow-x: clip` al `body`; se comprobó que `scrollWidth` coincide con `clientWidth`. |
 | La portada de la ficha se estiraba por el `aspect-ratio` del contenedor. | Se añadió `height: auto` a `.detalle__portada img`; es un ajuste visual, sin cambios de lógica. |
 | Las capturas headless en tamaño móvil no se generaban de forma estable en este equipo. | No se cambió código por esto; la revisión móvil queda pendiente como tarea de la Etapa 3. |
+| Lighthouse marcó el orden de encabezados en el catálogo (`h3` tras `h1`). | Se añadió un `h2` oculto para lectores de pantalla; el catálogo pasó a 100 en accesibilidad. |
+| El placeholder de los formularios tenía contraste insuficiente por `opacity: 0.8`. | Se fijó `opacity: 1` sobre `--tinta-tenue` (contraste ≈6:1). |
+| Las anclas podían quedar bajo la cabecera fija en pantallas estrechas. | Se añadió `:target { scroll-margin-top: 5rem; }` en `global.css`. |
 
 **No se encontraron errores de código en las pruebas ejecutadas.** Las 21 pruebas pasan y la API respondió correctamente en las comprobaciones automatizadas. Esto no significa que el sistema completo esté terminado ni libre de errores; faltan el cierre visual y las etapas funcionales.
 
@@ -666,20 +674,20 @@ No es obligatorio. El proyecto funciona con `npm.cmd`.
 
 ## 11. Próxima tarea exacta
 
-**Estado inmediato: PROYECTO PAUSADO (2026-12-14).** No se continúa con catálogo, panel ni préstamos hasta que la usuaria lo indique.
+**Estado inmediato: EN CURSO (2026-12-15).** Avance guardado en GitHub. No se avanza a la Etapa 4 hasta cerrar la revisión visual en móvil y tableta.
 
 ### Próxima tarea exacta al retomar
 
-**Terminar la revisión visual de la interfaz de inicio y cerrar la Etapa 3.**
+**Terminar la revisión visual en móvil y tableta y cerrar la Etapa 3.**
 
-1. Revisar inicio en móvil y tableta (390 px, 768 px y 1024 px) y corregir desbordes o tamaños.
-2. Revisar teclado, foco visible, contraste y textos alternativos.
-3. Probar en navegador: búsqueda desde inicio, tarjetas de categoría, catálogo (búsqueda, filtros, orden, paginación, atrás/adelante) y ficha (id válido, inexistente, sin id y relacionados).
-4. Limpiar los artefactos temporales de la demo (`scripts/_ui-demo.mjs`, base de demostración y capturas).
-5. Actualizar `README.md` y este archivo.
-6. Ejecutar `npm.cmd test` y confirmar 21/21.
+1. **[Pendiente]** Revisar inicio, catálogo y ficha en móvil y tableta (390 px, 768 px y 1024 px) y corregir desbordes o tamaños. El navegador integrado no permite cambiar el ancho de la ventana desde el agente; esta comprobación la hace la usuaria.
+2. **[Hecho]** Teclado, foco, contraste y textos alternativos. Lighthouse: inicio 100/100/100, catálogo 100/100/100 y ficha 100/100/100. Se corrigieron el orden de encabezados, el contraste del placeholder y el margen de las anclas.
+3. **[Hecho]** Interacciones en navegador: búsqueda desde inicio, tarjetas de categoría, catálogo (búsqueda, filtros, orden, paginación, atrás/adelante, estado vacío) y ficha (id válido, inexistente, sin id, inválido y relacionados).
+4. **[Pendiente]** Limpiar los artefactos temporales de la demo (`scripts/_ui-demo.mjs`, base de demostración y capturas) al cerrar la revisión visual.
+5. **[Hecho]** Actualizar `README.md` y este archivo.
+6. **[Hecho]** `npm.cmd test`: 21/21 correctas.
 
-Después de cerrar la Etapa 3, la siguiente etapa es la **Etapa 4 (Administración)**. No avanzar hasta completar estas comprobaciones. Las nuevas decisiones de préstamos (36–40) pertenecen a la Etapa 5 y **no se implementan todavía**.
+Después de cerrar la Etapa 3, la siguiente etapa es la **Etapa 4 (Administración)**. Las nuevas decisiones de préstamos (36–40) pertenecen a la Etapa 5 y **no se implementan todavía**.
 
 ### Trabajo ya completado en la Etapa 3
 
@@ -687,15 +695,13 @@ Después de cerrar la Etapa 3, la siguiente etapa es la **Etapa 4 (Administraci�
 - Inicio, navegación compartida, catálogo, ficha del libro y 404.
 - Sistema de diseño completo (azul oscuro, violeta y cian translúcido).
 - 7 pruebas de páginas + 1 de salud: 21 en total.
-- Capturas de escritorio de inicio, catálogo y ficha revisadas.
+- Revisión de escritorio en navegador con datos demo: interacciones, consola limpia y sin desbordes.
+- Auditorías Lighthouse en las tres páginas públicas con 100/100/100.
 
 ### Pendiente de la Etapa 3
 
-- Revisión visual móvil y tableta.
-- Interacciones reales en navegador.
-- Accesibilidad y contraste.
-- Limpieza de la demo temporal.
-- Actualización de `README.md`.
+- Revisión visual en móvil y tableta (390, 768 y 1024 px).
+- Limpieza de la demo temporal al terminar la revisión.
 
 ### Contrato de la API ya disponible (se conserva como referencia)
 
