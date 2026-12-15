@@ -1,7 +1,7 @@
 # ESTADO DEL PROYECTO — Biblioteca UEEA
 
-**Última actualización:** 2026-12-14  
-**Ubicación del proyecto:** `C:\Users\luisa\Downloads\Mi pag web\biblioteca-ueea`  
+**Última actualización:** 2026-12-15  
+**Ubicación del proyecto:** `C:\Users\I'm_Marxz\Desktop\Biblioteca-UEEA-main` (esta computadora; antes `C:\Users\luisa\Downloads\Mi pag web\biblioteca-ueea`)  
 **Estado del proyecto:** **EN CURSO — PAUSADO POR HOY (2026-12-14)**. Se conserva todo el trabajo; no se hace ninguna operación de Git.  
 **Etapa actual:** Etapa 3 — Diseño público, en cierre. La interfaz pública (inicio, navegación, catálogo, ficha y 404) está construida; la **interfaz de inicio sigue en revisión visual**.  
 **Última etapa completada:** Etapa 2 — Preparación del servidor y base de datos.  
@@ -107,6 +107,17 @@ Se revisó el proyecto real antes de actualizar este documento. Resultado de la 
 - Queda `scripts/_ui-demo.mjs` como script temporal de demostración con una base fuera del proyecto; debe eliminarse al cerrar la revisión visual.
 - La usuaria registró nuevas decisiones sobre préstamos (sección 9) y pidió **no implementarlas todavía**.
 - Proyecto pausado por hoy. **No se realizó ninguna operación de Git.**
+
+### Reanudación en esta computadora — 2026-12-15
+
+- El proyecto se continúa desde `C:\Users\I'm_Marxz\Desktop\Biblioteca-UEEA-main`, conectado al repositorio de GitHub `programbot65/Biblioteca-UEEA`.
+- Entorno preparado: Python 3.12.10, `npm.cmd install` (71 paquetes) y `better-sqlite3` 13.2.0 compilado y cargando correctamente (SQLite 3.54.1). Node `v24.19.0`, npm `11.17.0`.
+- `.env` creado a partir de `.env.example`.
+- `npm.cmd run db:init` ejecutado. Inspección en solo lectura de `storage/biblioteca.db`: 10 tablas, 6 filas en `configuracion`, `user_version = 1`, `journal_mode = wal`, `foreign_keys = 1` y 0 filas en las demás tablas. Sin datos ficticios.
+- `npm.cmd test`: **21 pruebas ejecutadas, 21 correctas, 0 fallidas** (13 de la API pública, 7 de páginas y 1 de salud) en esta computadora.
+- Se completó la revisión estática de la interfaz, la accesibilidad y la documentación. Los hallazgos (foco visible débil en campos, contraste del botón principal y del placeholder, anclas sin `scroll-margin-top`, enlace extendido de las tarjetas, código muerto menor) se comprueban en navegador al cerrar la Etapa 3.
+- La Etapa 3 sigue **en cierre**: revisión visual en navegador (390/768/1024 px), interacciones reales, accesibilidad y contraste, limpieza de `scripts/_ui-demo.mjs` y actualización de `README.md`.
+- No se avanzó a la Etapa 4.
 
 ---
 
@@ -535,7 +546,7 @@ No se crearon archivos. Se definieron en la conversación:
 ### Comandos
 
 ```powershell
-cd "C:\Users\luisa\Downloads\Mi pag web\biblioteca-ueea"
+cd "C:\Users\I'm_Marxz\Desktop\Biblioteca-UEEA-main"
 npm.cmd install
 npm.cmd run db:init
 npm.cmd run dev
@@ -601,7 +612,7 @@ No es obligatorio. El proyecto funciona con `npm.cmd`.
 24. **Sin datos ficticios** en la base real. Las pruebas usarán bases temporales.
 25. **Sin PDFs inventados**. Solo se mostrarán archivos autorizados que suba el administrador.
 26. **Pruebas con `node:test`** y comprobaciones manuales en navegador.
-27. **Ruta del proyecto:** `C:\Users\luisa\Downloads\Mi pag web\biblioteca-ueea`.
+27. **Ruta del proyecto:** `C:\Users\luisa\Downloads\Mi pag web\biblioteca-ueea`. (Actualizado el 2026-12-15: en esta computadora el proyecto está en `C:\Users\I'm_Marxz\Desktop\Biblioteca-UEEA-main`.)
 28. **Comandos con `npm.cmd`** en este equipo por la política de PowerShell.
 29. **Reanudación el 2026-12-14**: la usuaria indicó continuar con la Etapa 3. Se completó la API pública y las pruebas con base temporal; el diseño visual quedó como siguiente tarea en ese momento. Posteriormente se construyó la interfaz pública y el diseño cambió a la paleta de la decisión 35.
 30. **API pública en JSON** con formato `{ datos: ... }` para respuestas correctas y `{ error: { codigo, mensaje } }` para errores.
