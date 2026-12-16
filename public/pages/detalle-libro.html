@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Consulta la ficha pública de un libro de la Biblioteca UEEA: autor, categoría, descripción y disponibilidad.">
+  <meta name="description" content="Consulta la ficha pública de un libro de la Biblioteca UEEA: autor, categoría, descripción, disponibilidad y ejemplares.">
   <meta name="theme-color" content="#030816">
   <title>Ficha del libro | Biblioteca UEEA</title>
   <link rel="icon" type="image/svg+xml" href="/img/logo-biblioteca.svg">
@@ -20,10 +20,12 @@
   <header class="cabecera" data-cabecera data-menu-abierto="false">
     <div class="cabecera__interior contenedor">
       <a class="marca" href="/" aria-label="Biblioteca UEEA, ir al inicio">
-        <img class="marca__icono" src="/img/logo-biblioteca.svg" alt="" width="41" height="41">
+        <span class="marca__logo">
+          <img src="/img/logo-ueea.webp" alt="" width="44" height="44">
+        </span>
         <span class="marca__texto">
-          <strong>Biblioteca</strong>
-          <span>UEEA</span>
+          <strong>Biblioteca UEEA</strong>
+          <span>Unidad Educativa Ecuatoriana Austriaca</span>
         </span>
       </a>
 
@@ -36,12 +38,9 @@
         <ul class="navegacion__lista">
           <li><a class="navegacion__enlace" href="/">Inicio</a></li>
           <li><a class="navegacion__enlace" href="/pages/catalogo" aria-current="page">Catálogo</a></li>
-          <li><a class="navegacion__enlace" href="/#prestamos">Préstamos</a></li>
+          <li><a class="navegacion__enlace" href="/pages/solicitar-prestamo">Solicitar préstamo</a></li>
+          <li><a class="navegacion__enlace" href="/pages/consulta-prestamo">Consultar préstamo</a></li>
         </ul>
-        <a class="boton boton--pequeno" href="/pages/catalogo">
-          Explorar catálogo
-          <span aria-hidden="true">↗</span>
-        </a>
       </nav>
     </div>
   </header>
@@ -125,15 +124,25 @@
                   <span data-disponibilidad-detalle>Consultando los ejemplares de este título.</span>
                 </p>
                 <p class="disponibilidad__nota">
-                  Solicita el préstamo en la biblioteca. Lleva el código
+                  Solicítalo en línea con tu cédula. Ten a mano el código
                   <strong data-disponibilidad-codigo>—</strong>.
                 </p>
               </div>
             </div>
 
+            <section class="ejemplares" data-ejemplares hidden aria-labelledby="titulo-ejemplares">
+              <div class="ejemplares__cabecera">
+                <h2 id="titulo-ejemplares">Ejemplares</h2>
+                <p data-ejemplares-resumen>Consultando ejemplares…</p>
+              </div>
+              <ul class="ejemplares__lista" data-ejemplares-lista></ul>
+              <p class="ejemplares__nota" data-ejemplares-nota hidden></p>
+            </section>
+
             <div class="detalle__acciones">
-              <a class="boton" href="/pages/catalogo">Volver al catálogo</a>
-              <a class="boton boton--secundario" href="/#prestamos">Cómo funciona el préstamo</a>
+              <a class="boton" data-solicitar href="/pages/solicitar-prestamo">Solicitar préstamo <span aria-hidden="true">↗</span></a>
+              <a class="boton boton--secundario" href="/pages/catalogo">Volver al catálogo</a>
+              <a class="enlace-flecha" href="/#prestamos">Cómo funciona el préstamo <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </article>
@@ -182,10 +191,12 @@
       <div class="pie__interior">
         <div class="pie__marca">
           <a class="marca" href="/" aria-label="Biblioteca UEEA, ir al inicio">
-            <img class="marca__icono" src="/img/logo-biblioteca.svg" alt="" width="41" height="41">
+            <span class="marca__logo marca__logo--pie">
+              <img src="/img/logo-ueea.webp" alt="" width="44" height="44">
+            </span>
             <span class="marca__texto">
-              <strong>Biblioteca</strong>
-              <span>UEEA</span>
+              <strong>Biblioteca UEEA</strong>
+              <span>Unidad Educativa Ecuatoriana Austriaca</span>
             </span>
           </a>
           <p>Un espacio para descubrir, aprender y compartir el placer de la lectura en la Unidad Educativa Ecuatoriana Austriaca.</p>
@@ -196,7 +207,8 @@
           <ul class="pie__lista">
             <li><a href="/">Inicio</a></li>
             <li><a href="/pages/catalogo">Catálogo</a></li>
-            <li><a href="/#prestamos">Reglas de préstamo</a></li>
+            <li><a href="/pages/solicitar-prestamo">Solicitar préstamo</a></li>
+            <li><a href="/pages/consulta-prestamo">Consultar préstamo</a></li>
           </ul>
         </div>
 
@@ -205,7 +217,7 @@
           <ul class="pie__lista">
             <li><span>Unidad Educativa Ecuatoriana Austriaca</span></li>
             <li><span>Colección escolar y juvenil</span></li>
-            <li><span>Consulta abierta, sin registro</span></li>
+            <li><span>Catálogo abierto, sin registro</span></li>
           </ul>
         </div>
       </div>

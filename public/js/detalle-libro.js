@@ -1,6 +1,7 @@
 import {
   PORTADA_PROVISIONAL,
   consultarApi,
+  crearElemento,
   crearTarjetaLibro,
   formatearNumero,
   pluralizar
@@ -38,6 +39,18 @@ const disponibilidadTitulo = document.querySelector('[data-disponibilidad-titulo
 const disponibilidadDetalle = document.querySelector('[data-disponibilidad-detalle]');
 const disponibilidadCodigo = document.querySelector('[data-disponibilidad-codigo]');
 
+const panelEjemplares = document.querySelector('[data-ejemplares]');
+const resumenEjemplares = document.querySelector('[data-ejemplares-resumen]');
+const listaEjemplares = document.querySelector('[data-ejemplares-lista]');
+const notaEjemplares = document.querySelector('[data-ejemplares-nota]');
+const botonSolicitar = document.querySelector('[data-solicitar]');
+
+const ETIQUETAS_EJEMPLAR = {
+  disponible: { texto: 'Disponible', clase: 'estado--disponible' },
+  prestado: { texto: 'Prestado', clase: 'estado--prestado' },
+  mantenimiento: { texto: 'En mantenimiento', clase: 'estado--mantenimiento' }
+};
+
 let controladorActual = null;
 
 function establecerTexto(elemento, texto) {
@@ -49,6 +62,7 @@ function mostrarCargando() {
   if (contenido) contenido.hidden = true;
   if (panelError) panelError.hidden = true;
   if (relacionados) relacionados.hidden = true;
+  if (panelEjemplares) panelEjemplares.hidden = true;
 }
 
 function mostrarError({ tituloMensaje, detalleMensaje, permitirReintento }) {
@@ -104,6 +118,93 @@ function renderizarDisponibilidad(libro) {
   establecerTexto(disponibilidadCodigo, libro.codigo);
 }
 
+function actualizarBotonSolicitud(libro) {
+  if (!botonSolicitar) return;
+
+  const disponibles = Number(libro.ejemplaresDisponibles) || 0;
+  botonSolicitar.replaceChildren();
+
+  if (disponibles > 0) {
+    botonSolicitar.href = `/pages/solicitar-prestamo?libro=${encodeURIComponent(libro.id)}`;
+    botonSolicitar.removeAttribute('aria-disabled');
+    const icono = crearElemento('span', '', '↗');
+    icono.setAttribute('aria-hidden', 'true');
+    botonSolicitar.append('Solicitar préstamo ', icono);
+  } else {
+    botonSolicitar.removeAttribute('href');
+    botonSolicitar.setAttribute('aria-disabled', 'true');
+    botonSolicitar.textContent = 'Sin ejemplares disponibles';
+  }
+}
+
+function crearItemEjemplar(ejemplar) {
+  const item = crearElemento('li', 'ejemplar-item');
+  const codigo = crearElemento('span', 'ejemplar-item__codigo', ejemplar.codigo);
+  const informacion = ETIQUETAS_EJEMPLAR[ejemplar.estado] ?? {
+    texto: 'No disponible',
+    clase: 'estado--mantenimiento'
+  };
+  const estado = crearElemento('span', `estado ${informacion.clase}`, informacion.texto);
+
+  item.append(codigo, estado);
+  return item;
+}
+
+function renderizarEjemplares(datos) {
+  if (!panelEjemplares || !listaEjemplares || !resumenEjemplares) return;
+
+  const ejemplares = Array.isArray(datos.ejemplares) ? datos.ejemplares : [];
+  const total = Number(datos.total) || ejemplares.length;
+  const disponibles = Number(datos.disponibles) || 0;
+
+  if (!total || !ejemplares.length) {
+    listaEjemplares.replaceChildren();
+    resumenEjemplares.textContent = 'Sin ejemplares registrados';
+    if (notaEjemplares) {
+      notaEjemplares.textContent =
+        'La biblioteca todavía no ha registrado ejemplares físicos de este título.';
+      notaEjemplares.hidden = false;
+    }
+    panelEjemplares.hidden = false;
+    return;
+  }
+
+  resumenEjemplares.textContent = `${formatearNumero(total)} ${pluralizar(total, 'ejemplar registrado', 'ejemplares registrados')} · ${formatearNumero(disponibles)} ${pluralizar(disponibles, 'disponible', 'disponibles')} ahora`;
+  listaEjemplares.replaceChildren(...ejemplares.map(crearItemEjemplar));
+
+  if (notaEjemplares) {
+    notaEjemplares.hidden = true;
+    notaEjemplares.textContent = '';
+  }
+
+  panelEjemplares.hidden = false;
+}
+
+async function cargarEjemplares(libroId, signal) {
+  try {
+    const { datos } = await consultarApi(
+      `/api/libros/${encodeURIComponent(libroId)}/ejemplares`,
+      { signal }
+    );
+
+    if (signal.aborted) return;
+    renderizarEjemplares(datos);
+  } catch (error) {
+    if (signal.aborted || error.name === 'AbortError') return;
+
+    if (panelEjemplares && resumenEjemplares && listaEjemplares) {
+      listaEjemplares.replaceChildren();
+      resumenEjemplares.textContent = 'No pudimos cargar el detalle de los ejemplares.';
+      if (notaEjemplares) {
+        notaEjemplares.textContent =
+          'La disponibilidad general del título sigue vigente. Vuelve a intentarlo en unos momentos.';
+        notaEjemplares.hidden = false;
+      }
+      panelEjemplares.hidden = false;
+    }
+  }
+}
+
 function renderizarLibro(libro) {
   document.title = `${libro.titulo} | Biblioteca UEEA`;
 
@@ -142,6 +243,7 @@ function renderizarLibro(libro) {
   );
 
   renderizarDisponibilidad(libro);
+  actualizarBotonSolicitud(libro);
 
   if (cargando) cargando.hidden = true;
   if (panelError) panelError.hidden = true;
@@ -195,6 +297,7 @@ async function cargarLibro() {
     if (controlador !== controladorActual) return;
 
     renderizarLibro(datos);
+    cargarEjemplares(datos.id, controlador.signal);
     cargarRelacionados(datos);
   } catch (error) {
     if (controlador.signal.aborted || error.name === 'AbortError') return;

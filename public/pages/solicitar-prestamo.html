@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solicita un préstamo de la Biblioteca UEEA en línea: completa tus datos, elige tu libro y recibe tu código de préstamo y acceso de lectura digital si está disponible.">
+  <meta name="theme-color" content="#030816">
+  <title>Solicitar préstamo | Biblioteca UEEA</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-biblioteca.svg">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navegacion.css">
+  <link rel="stylesheet" href="/css/libros.css">
+  <link rel="stylesheet" href="/css/prestamos.css">
+  <script type="module" src="/js/navegacion.js"></script>
+  <script type="module" src="/js/solicitar-prestamo.js"></script>
+</head>
+<body data-page="solicitar-prestamo">
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera" data-cabecera data-menu-abierto="false">
+    <div class="cabecera__interior contenedor">
+      <a class="marca" href="/" aria-label="Biblioteca UEEA, ir al inicio">
+        <span class="marca__logo">
+          <img src="/img/logo-ueea.webp" alt="" width="44" height="44">
+        </span>
+        <span class="marca__texto">
+          <strong>Biblioteca UEEA</strong>
+          <span>Unidad Educativa Ecuatoriana Austriaca</span>
+        </span>
+      </a>
+
+      <button class="menu-boton" type="button" data-menu-boton aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-boton__lineas" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="sr-only" data-menu-texto>Abrir menú</span>
+      </button>
+
+      <nav class="navegacion" id="menu-principal" aria-label="Navegación principal" data-menu>
+        <ul class="navegacion__lista">
+          <li><a class="navegacion__enlace" href="/">Inicio</a></li>
+          <li><a class="navegacion__enlace" href="/pages/catalogo">Catálogo</a></li>
+          <li><a class="navegacion__enlace" href="/pages/solicitar-prestamo" aria-current="page">Solicitar préstamo</a></li>
+          <li><a class="navegacion__enlace" href="/pages/consulta-prestamo">Consultar préstamo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="prestamo-heroe" aria-labelledby="titulo-solicitud">
+      <div class="contenedor">
+        <nav class="migas" aria-label="Ruta de navegación">
+          <a href="/">Inicio</a>
+          <span class="migas__separador" aria-hidden="true">/</span>
+          <span aria-current="page">Solicitar préstamo</span>
+        </nav>
+        <p class="etiqueta">Préstamo en línea</p>
+        <h1 id="titulo-solicitud">Solicita tu próximo <span class="texto-degradado">libro</span></h1>
+        <p class="prestamo-heroe__descripcion">
+          Completa tus datos y elige el título que quieres llevar. El sistema valida tu cédula, la
+          disponibilidad y las reglas vigentes al instante. Si el libro tiene edición digital, recibirás
+          un enlace personal de lectura.
+        </p>
+      </div>
+    </section>
+
+    <section class="prestamo-contenido" aria-label="Formulario de solicitud de préstamo">
+      <div class="contenedor">
+        <div class="prestamo-rejilla">
+          <div class="prestamo-principal">
+            <section class="panel prestamo-panel" data-panel-formulario aria-labelledby="titulo-formulario">
+              <div class="prestamo-panel__cabecera">
+                <h2 id="titulo-formulario">Datos de la solicitud</h2>
+                <p>Todos los campos son obligatorios. Usa tu cédula y tu curso actual.</p>
+              </div>
+
+              <form class="prestamo-formulario" data-form-solicitud>
+                <div class="prestamo-formulario__rejilla">
+                  <div class="campo">
+                    <label for="solicitud-cedula">Cédula</label>
+                    <input
+                      id="solicitud-cedula"
+                      name="cedula"
+                      type="text"
+                      inputmode="numeric"
+                      pattern="[0-9]{10}"
+                      minlength="10"
+                      maxlength="10"
+                      placeholder="1710034065"
+                      autocomplete="off"
+                      aria-describedby="ayuda-cedula"
+                      required
+                    >
+                    <p class="prestamo-ayuda" id="ayuda-cedula">
+                      10 dígitos, sin guiones ni espacios. Si es tu primera solicitud, tus datos quedarán registrados.
+                    </p>
+                  </div>
+
+                  <div class="campo">
+                    <label for="solicitud-curso">Curso</label>
+                    <select id="solicitud-curso" name="curso" data-curso required>
+                      <option value="">Cargando cursos…</option>
+                    </select>
+                  </div>
+
+                  <div class="campo">
+                    <label for="solicitud-nombres">Nombres</label>
+                    <input
+                      id="solicitud-nombres"
+                      name="nombres"
+                      type="text"
+                      minlength="2"
+                      maxlength="60"
+                      placeholder="Tus nombres"
+                      autocomplete="off"
+                      required
+                    >
+                  </div>
+
+                  <div class="campo">
+                    <label for="solicitud-apellidos">Apellidos</label>
+                    <input
+                      id="solicitud-apellidos"
+                      name="apellidos"
+                      type="text"
+                      minlength="2"
+                      maxlength="60"
+                      placeholder="Tus apellidos"
+                      autocomplete="off"
+                      required
+                    >
+                  </div>
+
+                  <div class="campo prestamo-campo--completo">
+                    <label for="solicitud-libro">Libro</label>
+                    <select id="solicitud-libro" name="libroId" data-libro required>
+                      <option value="">Cargando catálogo…</option>
+                    </select>
+                  </div>
+
+                  <div class="prestamo-campo--completo libro-preview" data-libro-preview hidden>
+                    <div class="libro-preview__portada">
+                      <img data-libro-portada src="/img/portada-provisional.svg" alt="" width="112" height="168">
+                    </div>
+                    <div class="libro-preview__cuerpo">
+                      <span class="libro-preview__titulo" data-libro-titulo>—</span>
+                      <p class="libro-preview__meta" data-libro-meta>—</p>
+                      <div class="libro-preview__estado">
+                        <span class="estado estado--disponible" data-libro-estado>—</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="campo">
+                    <label for="solicitud-dias">Días de préstamo</label>
+                    <input
+                      id="solicitud-dias"
+                      name="dias"
+                      type="number"
+                      inputmode="numeric"
+                      min="1"
+                      max="7"
+                      step="1"
+                      value="7"
+                      data-dias
+                      aria-describedby="ayuda-dias"
+                      required
+                    >
+                  </div>
+
+                  <div class="campo">
+                    <p class="prestamo-ayuda" id="ayuda-dias" data-ayuda-dias>
+                      El plazo máximo se calcula con las reglas vigentes de la biblioteca.
+                    </p>
+                  </div>
+                </div>
+
+                <p class="prestamo-alerta prestamo-alerta--error" data-error-solicitud role="alert" tabindex="-1" hidden></p>
+
+                <div class="prestamo-acciones">
+                  <button class="boton" type="submit" data-enviar-solicitud>Confirmar solicitud</button>
+                  <a class="enlace-flecha" href="/pages/consulta-prestamo">¿Ya solicitaste? Consulta tu préstamo <span aria-hidden="true">→</span></a>
+                </div>
+              </form>
+            </section>
+
+            <section class="panel resultado-prestamo" data-resultado tabindex="-1" aria-live="polite" hidden></section>
+          </div>
+
+          <aside class="prestamo-aside" aria-label="Información sobre el préstamo">
+            <aside class="reglas" aria-labelledby="titulo-reglas-solicitud">
+              <div class="reglas__titulo">
+                <strong id="titulo-reglas-solicitud">Reglas de préstamo</strong>
+                <span class="chip chip--suave">Vigentes</span>
+              </div>
+              <div class="reglas__lista" data-reglas>
+                <div class="regla regla--esqueleto" aria-hidden="true"><span class="esqueleto"></span></div>
+                <div class="regla regla--esqueleto" aria-hidden="true"><span class="esqueleto"></span></div>
+                <div class="regla regla--esqueleto" aria-hidden="true"><span class="esqueleto"></span></div>
+                <div class="regla regla--esqueleto" aria-hidden="true"><span class="esqueleto"></span></div>
+              </div>
+            </aside>
+
+            <section class="panel prestamo-panel" aria-labelledby="titulo-despues">
+              <div class="prestamo-panel__cabecera">
+                <h2 id="titulo-despues">¿Qué sucede después?</h2>
+              </div>
+              <ol class="prestamo-pasos">
+                <li class="prestamo-paso">
+                  <span class="prestamo-paso__numero" aria-hidden="true">1</span>
+                  <div>
+                    <strong>Recibes tu código de préstamo</strong>
+                    <p>Guárdalo junto con tu cédula: lo necesitarás para consultar, renovar o devolver.</p>
+                  </div>
+                </li>
+                <li class="prestamo-paso">
+                  <span class="prestamo-paso__numero" aria-hidden="true">2</span>
+                  <div>
+                    <strong>Lectura digital si está disponible</strong>
+                    <p>Si el título tiene edición digital, verás un botón para abrir el lector protegido.</p>
+                  </div>
+                </li>
+                <li class="prestamo-paso">
+                  <span class="prestamo-paso__numero" aria-hidden="true">3</span>
+                  <div>
+                    <strong>Devuelve el ejemplar</strong>
+                    <p>Entrega el libro físico en la biblioteca antes de la fecha límite. El acceso digital se cierra al devolverlo o al vencer.</p>
+                  </div>
+                </li>
+              </ol>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__interior">
+        <div class="pie__marca">
+          <a class="marca" href="/" aria-label="Biblioteca UEEA, ir al inicio">
+            <span class="marca__logo marca__logo--pie">
+              <img src="/img/logo-ueea.webp" alt="" width="44" height="44">
+            </span>
+            <span class="marca__texto">
+              <strong>Biblioteca UEEA</strong>
+              <span>Unidad Educativa Ecuatoriana Austriaca</span>
+            </span>
+          </a>
+          <p>Un espacio para descubrir, aprender y compartir el placer de la lectura en la Unidad Educativa Ecuatoriana Austriaca.</p>
+        </div>
+
+        <div>
+          <p class="pie__titulo">Explorar</p>
+          <ul class="pie__lista">
+            <li><a href="/">Inicio</a></li>
+            <li><a href="/pages/catalogo">Catálogo</a></li>
+            <li><a href="/pages/solicitar-prestamo">Solicitar préstamo</a></li>
+            <li><a href="/pages/consulta-prestamo">Consultar préstamo</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="pie__titulo">La biblioteca</p>
+          <ul class="pie__lista">
+            <li><span>Unidad Educativa Ecuatoriana Austriaca</span></li>
+            <li><span>Colección escolar y juvenil</span></li>
+            <li><span>Catálogo abierto, sin registro</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie__base">
+        <p>© <span data-anio>2026</span> Biblioteca UEEA. Hecha para acompañar la lectura.</p>
+        <span class="pie__estado">Sistema bibliotecario en línea</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

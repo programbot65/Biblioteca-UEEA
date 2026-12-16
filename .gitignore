@@ -4,6 +4,7 @@ node_modules/
 storage/*.db
 storage/*.db-wal
 storage/*.db-shm
+storage/*.db-journal
 storage/portadas/*
 !storage/portadas/.gitkeep
 storage/documentos/*

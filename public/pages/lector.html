@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Lector digital protegido de la Biblioteca UEEA. El acceso está vinculado a un préstamo vigente.">
+  <meta name="theme-color" content="#030816">
+  <title>Lector digital | Biblioteca UEEA</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-biblioteca.svg">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/css/navegacion.css">
+  <link rel="stylesheet" href="/css/lector.css">
+  <script type="module" src="/js/lector.js"></script>
+</head>
+<body data-page="lector" class="lector-cuerpo">
+  <a class="salto-contenido" href="#contenido">Saltar al contenido</a>
+
+  <header class="lector-cabecera">
+    <div class="contenedor lector-cabecera__interior">
+      <a class="marca" href="/" aria-label="Biblioteca UEEA, ir al inicio">
+        <span class="marca__logo">
+          <img src="/img/logo-ueea.webp" alt="" width="44" height="44">
+        </span>
+        <span class="marca__texto">
+          <strong>Biblioteca UEEA</strong>
+          <span>Unidad Educativa Ecuatoriana Austriaca</span>
+        </span>
+      </a>
+
+      <div class="lector-cabecera__libro" data-lector-info hidden>
+        <strong data-lector-titulo>—</strong>
+        <span data-lector-meta>—</span>
+      </div>
+
+      <a class="boton boton--fantasma boton--pequeno lector-cabecera__volver" href="/pages/consulta-prestamo" data-volver-consulta>Consultar préstamo</a>
+    </div>
+  </header>
+
+  <main id="contenido" class="lector-main">
+    <div class="contenedor lector-contenedor">
+      <section class="panel lector-estado" data-estado-cargando aria-live="polite">
+        <span class="lector-spinner" aria-hidden="true"></span>
+        <p class="etiqueta">Lectura digital protegida</p>
+        <h1 class="lector-estado__titulo">Preparando tu lectura</h1>
+        <p class="lector-estado__texto" data-cargando-texto>Verificando el acceso al préstamo y cargando el documento…</p>
+        <div class="lector-progreso" aria-hidden="true"><span></span></div>
+      </section>
+
+      <section class="panel lector-bloqueo" data-bloqueo aria-labelledby="titulo-bloqueo" hidden>
+        <div class="lector-bloqueo__icono" aria-hidden="true">!</div>
+        <p class="etiqueta">Lectura digital protegida</p>
+        <h1 id="titulo-bloqueo" data-bloqueo-titulo tabindex="-1">Lectura no disponible</h1>
+        <p class="lector-bloqueo__mensaje" data-bloqueo-mensaje></p>
+        <p class="lector-bloqueo__detalle" data-bloqueo-detalle hidden></p>
+        <div class="lector-bloqueo__acciones">
+          <button class="boton" type="button" data-reintentar-lectura hidden>Reintentar</button>
+          <a class="boton" href="/pages/consulta-prestamo" data-bloqueo-consulta>Consultar mi préstamo</a>
+          <a class="boton boton--fantasma" href="/">Volver al inicio</a>
+        </div>
+      </section>
+
+      <section class="lector" data-lector aria-label="Lector digital" hidden>
+        <div class="lector-barra" role="toolbar" aria-label="Controles de lectura">
+          <div class="lector-grupo lector-grupo--paginas">
+            <button class="lector-boton" type="button" data-pagina-anterior aria-label="Página anterior" disabled>
+              <span aria-hidden="true">←</span>
+              <span class="lector-boton__texto">Anterior</span>
+            </button>
+            <span class="lector-pagina-indicador" data-pagina-actual aria-live="polite">Página 1 de 1</span>
+            <button class="lector-boton" type="button" data-pagina-siguiente aria-label="Página siguiente" disabled>
+              <span class="lector-boton__texto">Siguiente</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="lector-grupo lector-grupo--zoom" role="group" aria-label="Zoom de la página">
+            <span class="lector-grupo__etiqueta">Zoom</span>
+            <button class="lector-zoom" type="button" data-zoom="75" aria-pressed="false">75%</button>
+            <button class="lector-zoom" type="button" data-zoom="100" aria-pressed="true">100%</button>
+            <button class="lector-zoom" type="button" data-zoom="125" aria-pressed="false">125%</button>
+            <button class="lector-zoom" type="button" data-zoom="150" aria-pressed="false">150%</button>
+            <button class="lector-zoom" type="button" data-zoom="200" aria-pressed="false">200%</button>
+          </div>
+
+          <div class="lector-grupo lector-grupo--sesion">
+            <span class="lector-vigencia" data-lector-vigencia>—</span>
+            <button class="boton boton--secundario boton--pequeno" type="button" data-cerrar-lectura>Cerrar lectura</button>
+          </div>
+        </div>
+
+        <p class="lector-aviso" data-lector-aviso role="status" aria-live="polite" hidden></p>
+
+        <div class="lector__lienzo" data-lienzo tabindex="0" aria-label="Página del documento">
+          <div class="lector__pagina">
+            <canvas class="lector__canvas lector__canvas--100" data-canvas aria-label="Página del documento"></canvas>
+          </div>
+        </div>
+
+        <p class="lector-ayuda">
+          Usa las flechas <kbd>←</kbd> <kbd>→</kbd> para cambiar de página y <kbd>+</kbd> <kbd>−</kbd> para ajustar el zoom.
+          El acceso se verifica mientras el préstamo siga vigente.
+        </p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

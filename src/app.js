@@ -3,11 +3,35 @@ import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { NOMBRE_COOKIE_SESION } from './config.js';
+import { adminRoutes } from './routes/admin.routes.js';
+import { lecturaRoutes } from './routes/lectura.routes.js';
 import { publicasRoutes } from './routes/publicas.routes.js';
+import { validarSesion } from './services/auth.service.js';
 import { ErrorHttp } from './utils/errores.js';
 
 const carpetaActual = path.dirname(fileURLToPath(import.meta.url));
 const carpetaPublica = path.resolve(carpetaActual, '..', 'public');
+
+function guardiaPaginasAdmin(req, res, next) {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return next();
+
+  const ruta = req.path;
+  const esRecurso = /^\/(css|js|img)(\/|$)/.test(ruta);
+  const esLogin = ruta === '/login' || ruta === '/login.html' || ruta === '/login/';
+
+  if (esRecurso) return next();
+
+  const sesion = validarSesion(req.cookies?.[NOMBRE_COOKIE_SESION]);
+
+  if (esLogin) {
+    if (sesion) return res.redirect(302, '/admin/');
+    return next();
+  }
+
+  if (!sesion) return res.redirect(302, '/admin/login');
+  return next();
+}
 
 export function crearApp() {
   const app = express();
@@ -19,10 +43,10 @@ export function crearApp() {
       contentSecurityPolicy: {
         directives: {
           defaultSrc: ["'self'"],
-          scriptSrc: ["'self'"],
+          scriptSrc: ["'self'", "'wasm-unsafe-eval'"],
           styleSrc: ["'self'"],
           imgSrc: ["'self'", 'data:', 'blob:'],
-          fontSrc: ["'self'"],
+          fontSrc: ["'self'", 'data:', 'blob:'],
           connectSrc: ["'self'"],
           workerSrc: ["'self'", 'blob:'],
           objectSrc: ["'none'"],
@@ -45,13 +69,17 @@ export function crearApp() {
       datos: {
         estado: 'ok',
         servicio: 'biblioteca-ueea',
-        version: '0.1.0',
+        version: '0.2.0',
         hora: new Date().toISOString()
       }
     });
   });
 
+  app.use('/api/lectura', lecturaRoutes);
+  app.use('/api/admin', adminRoutes);
   app.use('/api', publicasRoutes);
+
+  app.use('/admin', guardiaPaginasAdmin);
 
   app.use(express.static(carpetaPublica, { extensions: ['html'] }));
 
@@ -85,6 +113,15 @@ export function crearApp() {
         error: {
           codigo: 'JSON_INVALIDO',
           mensaje: 'El cuerpo de la solicitud no es válido.'
+        }
+      });
+    }
+
+    if (error.type === 'entity.too.large') {
+      return res.status(413).json({
+        error: {
+          codigo: 'SOLICITUD_DEMASIADO_GRANDE',
+          mensaje: 'El cuerpo de la solicitud es demasiado grande.'
         }
       });
     }

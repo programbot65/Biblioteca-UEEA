@@ -20,8 +20,9 @@ function construirFiltros({ busqueda, categoriaId, soloDisponibles }) {
       l.titulo_normalizado LIKE ? ESCAPE '\\'
       OR l.autor_normalizado LIKE ? ESCAPE '\\'
       OR l.codigo LIKE ? ESCAPE '\\'
+      OR c.nombre_normalizado LIKE ? ESCAPE '\\'
     )`);
-    parametros.push(patron, patron, patron);
+    parametros.push(patron, patron, patron, patron);
   }
 
   if (categoriaId) {
@@ -80,6 +81,7 @@ export function contarLibros({ busqueda, categoriaId, soloDisponibles }) {
     FROM (
       SELECT l.id
       FROM libros l
+      JOIN categorias c ON c.id = l.categoria_id
       LEFT JOIN ejemplares e ON e.libro_id = l.id AND e.estado IN ${ESTADOS_EJEMPLAR}
       WHERE ${condiciones.join(' AND ')}
       GROUP BY l.id
@@ -137,4 +139,275 @@ export function obtenerResumenCatalogo() {
         (SELECT COUNT(DISTINCT categoria_id) FROM libros WHERE activo = 1) AS categorias
     `)
     .get();
+}
+
+/* ------------------------------------------------------------------ */
+/* Consultas del panel administrativo                                  */
+/* ------------------------------------------------------------------ */
+
+const SELECT_ADMIN = `
+  SELECT
+    l.id,
+    l.codigo,
+    l.titulo,
+    l.titulo_normalizado,
+    l.autor,
+    l.autor_normalizado,
+    l.editorial,
+    l.anio_publicacion,
+    l.descripcion,
+    l.categoria_id,
+    c.nombre AS categoria_nombre,
+    l.portada_ruta,
+    l.documento_ruta,
+    l.documento_nombre,
+    l.documento_mime,
+    l.documento_tamano,
+    l.activo,
+    l.creado_en,
+    l.actualizado_en,
+    COUNT(CASE WHEN e.estado IN ${ESTADOS_EJEMPLAR} THEN 1 END) AS ejemplares_totales,
+    COALESCE(SUM(CASE WHEN e.estado = 'disponible' THEN 1 ELSE 0 END), 0) AS ejemplares_disponibles,
+    COALESCE(SUM(CASE WHEN e.estado = 'prestado' THEN 1 ELSE 0 END), 0) AS ejemplares_prestados,
+    COALESCE(SUM(CASE WHEN e.estado = 'mantenimiento' THEN 1 ELSE 0 END), 0) AS ejemplares_mantenimiento,
+    COALESCE(SUM(CASE WHEN e.estado = 'baja' THEN 1 ELSE 0 END), 0) AS ejemplares_baja
+  FROM libros l
+  JOIN categorias c ON c.id = l.categoria_id
+  LEFT JOIN ejemplares e ON e.libro_id = l.id
+`;
+
+function construirFiltrosAdmin({ busqueda, categoriaId, estado }) {
+  const condiciones = [];
+  const parametros = [];
+
+  if (busqueda) {
+    const patron = `%${escaparLike(busqueda)}%`;
+    condiciones.push(`(
+      l.titulo_normalizado LIKE ? ESCAPE '\\'
+      OR l.autor_normalizado LIKE ? ESCAPE '\\'
+      OR l.codigo LIKE ? ESCAPE '\\'
+    )`);
+    parametros.push(patron, patron, patron);
+  }
+
+  if (categoriaId) {
+    condiciones.push('l.categoria_id = ?');
+    parametros.push(categoriaId);
+  }
+
+  if (estado === 'activos') condiciones.push('l.activo = 1');
+  if (estado === 'inactivos') condiciones.push('l.activo = 0');
+
+  const where = condiciones.length ? `WHERE ${condiciones.join(' AND ')}` : '';
+  return { where, parametros };
+}
+
+export function listarLibrosAdmin({ busqueda, categoriaId, estado, limite, offset }) {
+  const { where, parametros } = construirFiltrosAdmin({ busqueda, categoriaId, estado });
+
+  return obtenerDb()
+    .prepare(`
+      ${SELECT_ADMIN}
+      ${where}
+      GROUP BY l.id, c.id
+      ORDER BY l.id DESC
+      LIMIT ? OFFSET ?
+    `)
+    .all(...parametros, limite, offset);
+}
+
+export function contarLibrosAdmin({ busqueda, categoriaId, estado }) {
+  const { where, parametros } = construirFiltrosAdmin({ busqueda, categoriaId, estado });
+
+  return obtenerDb()
+    .prepare(`SELECT COUNT(*) AS total FROM libros l ${where}`)
+    .get(...parametros).total;
+}
+
+export function obtenerLibroAdminPorId(id) {
+  return obtenerDb()
+    .prepare(`
+      ${SELECT_ADMIN}
+      WHERE l.id = ?
+      GROUP BY l.id, c.id
+    `)
+    .get(id);
+}
+
+export function obtenerLibroParaPrestamo(id) {
+  return obtenerDb()
+    .prepare(`
+      SELECT
+        id, codigo, titulo, autor, activo,
+        documento_ruta, documento_nombre, documento_mime, documento_tamano
+      FROM libros
+      WHERE id = ?
+    `)
+    .get(id);
+}
+
+export function obtenerDocumentoLibro(id) {
+  return obtenerDb()
+    .prepare(`
+      SELECT
+        id, titulo, activo,
+        documento_ruta, documento_nombre, documento_mime, documento_tamano
+      FROM libros
+      WHERE id = ?
+    `)
+    .get(id);
+}
+
+export function existeCodigoLibro(codigo, excluirId = null) {
+  const fila = excluirId
+    ? obtenerDb()
+        .prepare('SELECT id FROM libros WHERE codigo = ? COLLATE NOCASE AND id != ?')
+        .get(codigo, excluirId)
+    : obtenerDb()
+        .prepare('SELECT id FROM libros WHERE codigo = ? COLLATE NOCASE')
+        .get(codigo);
+
+  return Boolean(fila);
+}
+
+export function crearLibro({
+  codigo,
+  titulo,
+  tituloNormalizado,
+  autor,
+  autorNormalizado,
+  editorial,
+  anioPublicacion,
+  descripcion,
+  categoriaId
+}) {
+  const resultado = obtenerDb()
+    .prepare(`
+      INSERT INTO libros (
+        codigo, titulo, titulo_normalizado, autor, autor_normalizado,
+        editorial, anio_publicacion, descripcion, categoria_id, activo
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+    `)
+    .run(
+      codigo,
+      titulo,
+      tituloNormalizado,
+      autor,
+      autorNormalizado,
+      editorial,
+      anioPublicacion,
+      descripcion,
+      categoriaId
+    );
+
+  return Number(resultado.lastInsertRowid);
+}
+
+export function actualizarLibro(
+  id,
+  {
+    codigo,
+    titulo,
+    tituloNormalizado,
+    autor,
+    autorNormalizado,
+    editorial,
+    anioPublicacion,
+    descripcion,
+    categoriaId
+  }
+) {
+  obtenerDb()
+    .prepare(`
+      UPDATE libros
+         SET codigo = ?,
+             titulo = ?,
+             titulo_normalizado = ?,
+             autor = ?,
+             autor_normalizado = ?,
+             editorial = ?,
+             anio_publicacion = ?,
+             descripcion = ?,
+             categoria_id = ?,
+             actualizado_en = datetime('now')
+       WHERE id = ?
+    `)
+    .run(
+      codigo,
+      titulo,
+      tituloNormalizado,
+      autor,
+      autorNormalizado,
+      editorial,
+      anioPublicacion,
+      descripcion,
+      categoriaId,
+      id
+    );
+}
+
+export function actualizarActivoLibro(id, activo) {
+  obtenerDb()
+    .prepare("UPDATE libros SET activo = ?, actualizado_en = datetime('now') WHERE id = ?")
+    .run(activo ? 1 : 0, id);
+}
+
+export function actualizarPortadaLibro(id, portadaRuta) {
+  obtenerDb()
+    .prepare(
+      "UPDATE libros SET portada_ruta = ?, actualizado_en = datetime('now') WHERE id = ?"
+    )
+    .run(portadaRuta, id);
+}
+
+export function actualizarDocumentoLibro(id, { ruta, nombre, mime, tamano }) {
+  obtenerDb()
+    .prepare(`
+      UPDATE libros
+         SET documento_ruta = ?,
+             documento_nombre = ?,
+             documento_mime = ?,
+             documento_tamano = ?,
+             actualizado_en = datetime('now')
+       WHERE id = ?
+    `)
+    .run(ruta, nombre, mime, tamano, id);
+}
+
+export function eliminarLibro(id) {
+  obtenerDb().prepare('DELETE FROM libros WHERE id = ?').run(id);
+}
+
+export function libroTienePrestamos(id) {
+  const fila = obtenerDb()
+    .prepare(`
+      SELECT p.id
+      FROM prestamos p
+      JOIN ejemplares e ON e.id = p.ejemplar_id
+      WHERE e.libro_id = ?
+      LIMIT 1
+    `)
+    .get(id);
+
+  return Boolean(fila);
+}
+
+export function libroTienePrestamosActivos(id) {
+  const fila = obtenerDb()
+    .prepare(`
+      SELECT p.id
+      FROM prestamos p
+      JOIN ejemplares e ON e.id = p.ejemplar_id
+      WHERE e.libro_id = ? AND p.estado = 'activo'
+      LIMIT 1
+    `)
+    .get(id);
+
+  return Boolean(fila);
+}
+
+export function obtenerEjemplaresDeLibroParaBorrar(libroId) {
+  return obtenerDb()
+    .prepare('SELECT id, estado FROM ejemplares WHERE libro_id = ?')
+    .all(libroId);
 }

@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { config } from '../config.js';
-import { obtenerConfiguracion } from '../repositories/configuracion.repo.js';
+import { listarEjemplaresPublicosPorLibro } from '../repositories/ejemplares.repo.js';
 import {
   contarLibros,
   listarLibros as listarLibrosRepo,
@@ -9,6 +9,7 @@ import {
   obtenerPortadaPorId,
   obtenerResumenCatalogo
 } from '../repositories/libros.repo.js';
+import { obtenerReglasPublicas } from './configuracion.service.js';
 import { ErrorHttp } from '../utils/errores.js';
 import { normalizarTexto } from '../utils/texto.js';
 
@@ -151,43 +152,15 @@ function mapearLibro(fila) {
   };
 }
 
-function leerNumeroConfiguracion(valor, porDefecto) {
-  const numero = Number.parseInt(valor ?? '', 10);
-  return Number.isInteger(numero) ? numero : porDefecto;
-}
-
-function leerBooleanoConfiguracion(valor, porDefecto) {
-  if (valor === '1') return true;
-  if (valor === '0') return false;
-  return porDefecto;
-}
-
 export function obtenerInicio() {
   const resumen = obtenerResumenCatalogo();
-  const configuracion = obtenerConfiguracion();
 
   return {
     titulos: resumen.titulos,
     ejemplares: resumen.ejemplares,
     ejemplaresDisponibles: resumen.ejemplares_disponibles,
     categorias: resumen.categorias,
-    reglas: {
-      maxLibrosPorEstudiante: leerNumeroConfiguracion(
-        configuracion.max_libros_por_estudiante,
-        3
-      ),
-      diasPrestamo: leerNumeroConfiguracion(configuracion.dias_prestamo, 7),
-      renovacionPermitida: leerBooleanoConfiguracion(
-        configuracion.renovacion_permitida,
-        true
-      ),
-      maxRenovaciones: leerNumeroConfiguracion(configuracion.max_renovaciones, 1),
-      diasRenovacion: leerNumeroConfiguracion(configuracion.dias_renovacion, 7),
-      bloquearVencidos: leerBooleanoConfiguracion(
-        configuracion.bloquear_vencidos,
-        true
-      )
-    }
+    reglas: obtenerReglasPublicas()
   };
 }
 
@@ -230,6 +203,35 @@ export function obtenerLibro(idLibro) {
       nombre: fila.categoria_nombre,
       descripcion: fila.categoria_descripcion
     }
+  };
+}
+
+/**
+ * Consulta pública de ejemplares de un título activo.
+ * No expone préstamos, estudiantes ni datos internos.
+ */
+export function obtenerEjemplaresPublicos(idLibro) {
+  const id = validarId(idLibro);
+  const libro = obtenerLibroPorId(id);
+
+  if (!libro) {
+    throw new ErrorHttp(
+      404,
+      'LIBRO_NO_ENCONTRADO',
+      'El libro solicitado no existe o no está disponible en el catálogo.'
+    );
+  }
+
+  const filas = listarEjemplaresPublicosPorLibro(id);
+
+  return {
+    total: filas.length,
+    disponibles: filas.filter((fila) => fila.estado === 'disponible').length,
+    ejemplares: filas.map((fila) => ({
+      codigo: fila.codigo,
+      estado: fila.estado,
+      disponible: fila.estado === 'disponible'
+    }))
   };
 }
 

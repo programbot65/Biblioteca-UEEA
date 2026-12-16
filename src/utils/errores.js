@@ -8,5 +8,6 @@ export class ErrorHttp extends Error {
     this.name = 'ErrorHttp';
     this.estado = estado;
     this.codigo = codigo;
+    this.mensaje = mensaje;
   }
 }

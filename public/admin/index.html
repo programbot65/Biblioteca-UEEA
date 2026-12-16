@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#030816">
+  <title>Panel administrativo | Biblioteca UEEA</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-biblioteca.svg">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+  <script type="module" src="/admin/js/admin.js"></script>
+</head>
+<body class="admin-panel" data-page="admin">
+  <a class="salto-contenido" href="#contenido-admin">Saltar al contenido</a>
+
+  <div class="admin-app">
+    <aside class="admin-lateral">
+      <a class="marca admin-marca" href="/admin/" aria-label="Panel de la Biblioteca UEEA">
+        <span class="marca__logo">
+          <img src="/img/logo-ueea.webp" alt="" width="44" height="44">
+        </span>
+        <span class="marca__texto">
+          <strong>Biblioteca UEEA</strong>
+          <span>Unidad Educativa Ecuatoriana Austriaca</span>
+        </span>
+      </a>
+
+      <p class="admin-lateral__rotulo">Panel administrativo</p>
+
+      <nav class="admin-menu" aria-label="Secciones del panel">
+        <button class="admin-menu__boton" type="button" data-nav="resumen" aria-current="true">Resumen</button>
+        <button class="admin-menu__boton" type="button" data-nav="libros">Libros</button>
+        <button class="admin-menu__boton" type="button" data-nav="categorias">Categorías</button>
+        <button class="admin-menu__boton" type="button" data-nav="estudiantes">Estudiantes</button>
+        <button class="admin-menu__boton" type="button" data-nav="prestamos">Préstamos</button>
+        <button class="admin-menu__boton" type="button" data-nav="reglas">Reglas de préstamo</button>
+        <button class="admin-menu__boton" type="button" data-nav="historial">Historial</button>
+      </nav>
+
+      <div class="admin-lateral__pie">
+        <a class="admin-lateral__enlace" href="/" target="_blank" rel="noopener">Ver sitio público ↗</a>
+        <button class="boton boton--fantasma boton--pequeno boton--bloque" type="button" data-cerrar-sesion>Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <div class="admin-principal">
+      <header class="admin-barra">
+        <div>
+          <p class="admin-barra__etiqueta">Sesión activa</p>
+          <p class="admin-barra__usuario">
+            <strong data-admin-nombre>—</strong>
+            <span data-admin-usuario></span>
+          </p>
+        </div>
+      </header>
+
+      <main id="contenido-admin" class="admin-contenido" tabindex="-1">
+        <!-- Resumen -->
+        <section class="admin-seccion" data-seccion="resumen" aria-labelledby="titulo-seccion-resumen">
+          <div class="admin-seccion__cabecera">
+            <div>
+              <p class="etiqueta">Panorama general</p>
+              <h1 id="titulo-seccion-resumen">Resumen de la biblioteca</h1>
+              <p>Indicadores actualizados del catálogo, los ejemplares y los préstamos. Fecha de control: <strong data-resumen-fecha>—</strong>.</p>
+            </div>
+            <div class="admin-seccion__acciones">
+              <button class="boton boton--secundario boton--pequeno" type="button" data-actualizar-resumen>Actualizar</button>
+            </div>
+          </div>
+
+          <div class="admin-estadisticas" data-resumen-estadisticas></div>
+
+          <div class="admin-resumen-rejilla">
+            <section class="admin-bloque" aria-labelledby="titulo-resumen-reglas">
+              <h3 id="titulo-resumen-reglas">Reglas de préstamo vigentes</h3>
+              <ul class="admin-lista-reglas" data-resumen-reglas></ul>
+            </section>
+
+            <section class="admin-bloque" aria-labelledby="titulo-resumen-accesos">
+              <h3 id="titulo-resumen-accesos">Accesos rápidos</h3>
+              <p class="admin-bloque__texto">
+                Desde aquí puedes registrar títulos, ejemplares, estudiantes y préstamos, además de
+                configurar las reglas que se aplican automáticamente en la página pública.
+              </p>
+              <div class="admin-seccion__acciones">
+                <button class="boton boton--pequeno" type="button" data-ir="libros">Gestionar libros</button>
+                <button class="boton boton--secundario boton--pequeno" type="button" data-ir="prestamos">Ver préstamos</button>
+                <button class="boton boton--secundario boton--pequeno" type="button" data-ir="reglas">Editar reglas</button>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <!-- Libros -->
+        <section class="admin-seccion" data-seccion="libros" aria-labelledby="titulo-seccion-libros" hidden>
+          <div class="admin-seccion__cabecera">
+            <div>
+              <p class="etiqueta">Catálogo</p>
+              <h1 id="titulo-seccion-libros">Libros</h1>
+              <p>Administra los títulos, sus portadas, documentos digitales y ejemplares físicos.</p>
+            </div>
+            <div class="admin-seccion__acciones">
+              <button class="boton boton--pequeno" type="button" data-nuevo-libro>Nuevo libro</button>
+            </div>
+          </div>
+
+          <form class="admin-herramientas" data-form-filtros-libros>
+            <div class="campo campo--busqueda">
+              <label for="libros-q">Buscar</label>
+              <input id="libros-q" name="q" type="search" maxlength="100" placeholder="Título, autor o código…" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="libros-categoria">Categoría</label>
+              <select id="libros-categoria" name="categoria" data-libros-categoria>
+                <option value="">Todas las categorías</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="libros-estado">Estado</label>
+              <select id="libros-estado" name="estado">
+                <option value="todos">Todos</option>
+                <option value="activos">Activos</option>
+                <option value="inactivos">Inactivos</option>
+              </select>
+            </div>
+            <button class="boton boton--pequeno" type="submit">Filtrar</button>
+            <button class="boton boton--fantasma boton--pequeno" type="button" data-limpiar-filtros-libros>Limpiar</button>
+          </form>
+
+          <div class="admin-tabla-envoltura">
+            <table class="admin-tabla">
+              <thead>
+                <tr>
+                  <th>Título</th>
+                  <th>Categoría</th>
+                  <th>Ejemplares</th>
+                  <th>Digital</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody data-tabla-libros></tbody>
+            </table>
+          </div>
+          <div class="admin-paginacion" data-paginacion-libros></div>
+        </section>
+
+        <!-- Categorías -->
+        <section class="admin-seccion" data-seccion="categorias" aria-labelledby="titulo-seccion-categorias" hidden>
+          <div class="admin-seccion__cabecera">
+            <div>
+              <p class="etiqueta">Organización</p>
+              <h1 id="titulo-seccion-categorias">Categorías</h1>
+              <p>Agrupa los títulos del catálogo por área de conocimiento.</p>
+            </div>
+            <div class="admin-seccion__acciones">
+              <button class="boton boton--pequeno" type="button" data-nueva-categoria>Nueva categoría</button>
+            </div>
+          </div>
+
+          <div class="admin-tabla-envoltura">
+            <table class="admin-tabla">
+              <thead>
+                <tr>
+                  <th>Nombre</th>
+                  <th>Descripción</th>
+                  <th>Libros activos</th>
+                  <th>Libros totales</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody data-tabla-categorias></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Estudiantes -->
+        <section class="admin-seccion" data-seccion="estudiantes" aria-labelledby="titulo-seccion-estudiantes" hidden>
+          <div class="admin-seccion__cabecera">
+            <div>
+              <p class="etiqueta">Comunidad lectora</p>
+              <h1 id="titulo-seccion-estudiantes">Estudiantes</h1>
+              <p>Consulta y administra los estudiantes registrados y sus préstamos activos.</p>
+            </div>
+            <div class="admin-seccion__acciones">
+              <button class="boton boton--pequeno" type="button" data-nuevo-estudiante>Nuevo estudiante</button>
+            </div>
+          </div>
+
+          <form class="admin-herramientas" data-form-filtros-estudiantes>
+            <div class="campo campo--busqueda">
+              <label for="estudiantes-q">Buscar</label>
+              <input id="estudiantes-q" name="q" type="search" maxlength="100" placeholder="Cédula, nombres o apellidos…" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="estudiantes-curso">Curso</label>
+              <select id="estudiantes-curso" name="curso" data-estudiantes-curso>
+                <option value="">Todos los cursos</option>
+              </select>
+            </div>
+            <button class="boton boton--pequeno" type="submit">Filtrar</button>
+            <button class="boton boton--fantasma boton--pequeno" type="button" data-limpiar-filtros-estudiantes>Limpiar</button>
+          </form>
+
+          <div class="admin-tabla-envoltura">
+            <table class="admin-tabla">
+              <thead>
+                <tr>
+                  <th>Cédula</th>
+                  <th>Estudiante</th>
+                  <th>Curso</th>
+                  <th>Préstamos activos</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody data-tabla-estudiantes></tbody>
+            </table>
+          </div>
+          <div class="admin-paginacion" data-paginacion-estudiantes></div>
+        </section>
+
+        <!-- Préstamos -->
+        <section class="admin-seccion" data-seccion="prestamos" aria-labelledby="titulo-seccion-prestamos" hidden>
+          <div class="admin-seccion__cabecera">
+            <div>
+              <p class="etiqueta">Circulación</p>
+              <h1 id="titulo-seccion-prestamos">Préstamos</h1>
+              <p>Registra préstamos, revisa su vigencia, renueva plazos y registra devoluciones.</p>
+            </div>
+            <div class="admin-seccion__acciones">
+              <button class="boton boton--pequeno" type="button" data-nuevo-prestamo>Nuevo préstamo</button>
+            </div>
+          </div>
+
+          <form class="admin-herramientas" data-form-filtros-prestamos>
+            <div class="campo campo--busqueda">
+              <label for="prestamos-q">Buscar</label>
+              <input id="prestamos-q" name="q" type="search" maxlength="100" placeholder="Código, cédula, estudiante, libro o ejemplar…" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="prestamos-estado">Estado</label>
+              <select id="prestamos-estado" name="estado">
+                <option value="todos">Todos</option>
+                <option value="activos">Activos</option>
+                <option value="vigentes">Vigentes</option>
+                <option value="vencidos">Vencidos</option>
+                <option value="devueltos">Devueltos</option>
+              </select>
+            </div>
+            <button class="boton boton--pequeno" type="submit">Filtrar</button>
+            <button class="boton boton--fantasma boton--pequeno" type="button" data-limpiar-filtros-prestamos>Limpiar</button>
+          </form>
+
+          <div class="admin-tabla-envoltura">
+            <table class="admin-tabla">
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Estudiante</th>
+                  <th>Libro</th>
+                  <th>Fechas</th>
+                  <th>Estado</th>
+                  <th>Renov.</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody data-tabla-prestamos></tbody>
+            </table>
+          </div>
+          <div class="admin-paginacion" data-paginacion-prestamos></div>
+        </section>
+
+        <!-- Reglas -->
+        <section class="admin-seccion" data-seccion="reglas" aria-labelledby="titulo-seccion-reglas" hidden>
+          <div class="admin-seccion__cabecera">
+            <div>
+              <p class="etiqueta">Configuración</p>
+              <h1 id="titulo-seccion-reglas">Reglas de préstamo</h1>
+              <p>Estos valores se aplican de inmediato en la solicitud pública, en la consulta y en el panel.</p>
+            </div>
+          </div>
+
+          <form class="admin-reglas-form" data-form-reglas novalidate>
+            <div class="admin-reglas-rejilla">
+              <div class="panel">
+                <div class="campo">
+                  <label for="regla-max-libros">Máximo de préstamos activos por estudiante</label>
+                  <input id="regla-max-libros" name="maxLibrosPorEstudiante" type="number" min="1" max="20" step="1" required>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="campo">
+                  <label for="regla-dias-prestamo">Días de préstamo por defecto y máximo</label>
+                  <input id="regla-dias-prestamo" name="diasPrestamo" type="number" min="1" max="60" step="1" required>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="campo">
+                  <label for="regla-max-renovaciones">Máximo de renovaciones por préstamo</label>
+                  <input id="regla-max-renovaciones" name="maxRenovaciones" type="number" min="0" max="10" step="1" required>
+                </div>
+              </div>
+              <div class="panel">
+                <div class="campo">
+                  <label for="regla-dias-renovacion">Días que suma cada renovación</label>
+                  <input id="regla-dias-renovacion" name="diasRenovacion" type="number" min="1" max="60" step="1" required>
+                </div>
+              </div>
+            </div>
+
+            <div class="admin-reglas-rejilla">
+              <label class="admin-casilla" for="regla-renovacion-permitida">
+                <input id="regla-renovacion-permitida" name="renovacionPermitida" type="checkbox">
+                <span>
+                  <strong>Permitir renovaciones</strong>
+                  Los estudiantes y el panel pueden extender el plazo si el préstamo sigue vigente.
+                </span>
+              </label>
+              <label class="admin-casilla" for="regla-bloquear-vencidos">
+                <input id="regla-bloquear-vencidos" name="bloquearVencidos" type="checkbox">
+                <span>
+                  <strong>Bloquear solicitudes a estudiantes con préstamos vencidos</strong>
+                  Impide nuevos préstamos hasta devolver los títulos atrasados.
+                </span>
+              </label>
+            </div>
+
+            <p class="admin-alerta admin-alerta--error" data-error-reglas role="alert" hidden></p>
+
+            <div class="admin-reglas-acciones">
+              <button class="boton" type="submit" data-guardar-reglas>Guardar cambios</button>
+              <button class="boton boton--fantasma" type="button" data-reiniciar-reglas>Descartar cambios</button>
+              <p data-reglas-actualizado>Última actualización: —</p>
+            </div>
+          </form>
+        </section>
+
+        <!-- Historial -->
+        <section class="admin-seccion" data-seccion="historial" aria-labelledby="titulo-seccion-historial" hidden>
+          <div class="admin-seccion__cabecera">
+            <div>
+              <p class="etiqueta">Trazabilidad</p>
+              <h1 id="titulo-seccion-historial">Historial de movimientos</h1>
+              <p>Registro cronológico de las operaciones realizadas en la biblioteca.</p>
+            </div>
+          </div>
+
+          <form class="admin-herramientas" data-form-filtros-historial>
+            <div class="campo campo--busqueda">
+              <label for="historial-q">Buscar</label>
+              <input id="historial-q" name="q" type="search" maxlength="100" placeholder="Descripción, estudiante, libro…" autocomplete="off">
+            </div>
+            <div class="campo">
+              <label for="historial-tipo">Tipo de movimiento</label>
+              <select id="historial-tipo" name="tipo" data-historial-tipo>
+                <option value="">Todos los tipos</option>
+              </select>
+            </div>
+            <button class="boton boton--pequeno" type="submit">Filtrar</button>
+            <button class="boton boton--fantasma boton--pequeno" type="button" data-limpiar-filtros-historial>Limpiar</button>
+          </form>
+
+          <div class="admin-tabla-envoltura">
+            <table class="admin-tabla">
+              <thead>
+                <tr>
+                  <th>Fecha</th>
+                  <th>Tipo</th>
+                  <th>Descripción</th>
+                  <th>Administrador</th>
+                </tr>
+              </thead>
+              <tbody data-tabla-historial></tbody>
+            </table>
+          </div>
+          <div class="admin-paginacion" data-paginacion-historial></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Diálogo: categoría -->
+  <dialog class="admin-dialogo" id="dialogo-categoria" aria-labelledby="titulo-dialogo-categoria">
+    <div class="admin-dialogo__caja">
+      <header class="admin-dialogo__cabecera">
+        <div>
+          <p class="etiqueta">Catálogo</p>
+          <h2 id="titulo-dialogo-categoria" data-titulo-dialogo-categoria>Nueva categoría</h2>
+        </div>
+        <button class="admin-icono-boton" type="button" data-cerrar-dialogo aria-label="Cerrar">✕</button>
+      </header>
+      <div class="admin-dialogo__cuerpo">
+        <form class="admin-formulario" data-form-categoria novalidate>
+          <input type="hidden" name="id">
+          <div class="campo">
+            <label for="categoria-nombre">Nombre</label>
+            <input id="categoria-nombre" name="nombre" type="text" minlength="2" maxlength="80" required>
+          </div>
+          <div class="campo">
+            <label for="categoria-descripcion">Descripción (opcional)</label>
+            <textarea id="categoria-descripcion" name="descripcion" maxlength="500"></textarea>
+          </div>
+          <p class="admin-alerta admin-alerta--error" data-error-categoria role="alert" hidden></p>
+          <div class="admin-dialogo__pie">
+            <button class="boton boton--fantasma" type="button" data-cerrar-dialogo>Cancelar</button>
+            <button class="boton" type="submit">Guardar categoría</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Diálogo: libro -->
+  <dialog class="admin-dialogo admin-dialogo--ancho" id="dialogo-libro" aria-labelledby="titulo-dialogo-libro">
+    <div class="admin-dialogo__caja">
+      <header class="admin-dialogo__cabecera">
+        <div>
+          <p class="etiqueta">Catálogo</p>
+          <h2 id="titulo-dialogo-libro" data-titulo-dialogo-libro>Nuevo libro</h2>
+        </div>
+        <button class="admin-icono-boton" type="button" data-cerrar-dialogo aria-label="Cerrar">✕</button>
+      </header>
+      <div class="admin-dialogo__cuerpo">
+        <form class="admin-formulario" data-form-libro novalidate>
+          <input type="hidden" name="id">
+          <div class="admin-formulario__rejilla">
+            <div class="campo">
+              <label for="libro-codigo">Código</label>
+              <input id="libro-codigo" name="codigo" type="text" minlength="2" maxlength="40" placeholder="Ej. LIT-001" spellcheck="false" required>
+            </div>
+            <div class="campo">
+              <label for="libro-categoria">Categoría</label>
+              <select id="libro-categoria" name="categoriaId" data-campo-categoria required></select>
+            </div>
+            <div class="campo campo--ancho">
+              <label for="libro-titulo">Título</label>
+              <input id="libro-titulo" name="titulo" type="text" maxlength="200" required>
+            </div>
+            <div class="campo">
+              <label for="libro-autor">Autor</label>
+              <input id="libro-autor" name="autor" type="text" maxlength="150" required>
+            </div>
+            <div class="campo">
+              <label for="libro-editorial">Editorial (opcional)</label>
+              <input id="libro-editorial" name="editorial" type="text" maxlength="120">
+            </div>
+            <div class="campo">
+              <label for="libro-anio">Año de publicación (opcional)</label>
+              <input id="libro-anio" name="anioPublicacion" type="number" min="1000" max="2100" step="1">
+            </div>
+            <div class="campo campo--ancho">
+              <label for="libro-descripcion">Descripción (opcional)</label>
+              <textarea id="libro-descripcion" name="descripcion" maxlength="3000"></textarea>
+            </div>
+          </div>
+          <p class="admin-formulario__nota">Después de guardar el libro podrás subir su portada, su documento digital y sus ejemplares desde «Gestionar».</p>
+          <p class="admin-alerta admin-alerta--error" data-error-libro role="alert" hidden></p>
+          <div class="admin-dialogo__pie">
+            <button class="boton boton--fantasma" type="button" data-cerrar-dialogo>Cancelar</button>
+            <button class="boton" type="submit">Guardar libro</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Diálogo: gestionar libro -->
+  <dialog class="admin-dialogo admin-dialogo--ancho" id="dialogo-gestionar-libro" aria-labelledby="titulo-gestionar-libro">
+    <div class="admin-dialogo__caja">
+      <header class="admin-dialogo__cabecera">
+        <div>
+          <p class="etiqueta">Portada, documento y ejemplares</p>
+          <h2 id="titulo-gestionar-libro" data-gestionar-titulo>Gestionar libro</h2>
+        </div>
+        <button class="admin-icono-boton" type="button" data-cerrar-dialogo aria-label="Cerrar">✕</button>
+      </header>
+      <div class="admin-dialogo__cuerpo">
+        <div class="admin-gestion-rejilla">
+          <section class="admin-bloque" aria-labelledby="titulo-bloque-portada">
+            <h3 id="titulo-bloque-portada">Portada</h3>
+            <div class="admin-portada">
+              <img data-gestionar-portada alt="Portada del libro" width="160" height="240" hidden>
+              <span data-gestionar-portada-vacia>Sin portada registrada</span>
+            </div>
+            <form class="admin-form-archivo" data-form-portada novalidate>
+              <label class="campo__etiqueta" for="input-portada">Imagen JPG, PNG, WebP, GIF o AVIF (máx. 5 MB)</label>
+              <input id="input-portada" type="file" name="portada" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" required>
+              <div class="admin-form-archivo__acciones">
+                <button class="boton boton--pequeno" type="submit">Subir portada</button>
+                <button class="boton boton--fantasma boton--pequeno" type="button" data-quitar-portada>Quitar portada</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="admin-bloque" aria-labelledby="titulo-bloque-documento">
+            <h3 id="titulo-bloque-documento">Documento digital</h3>
+            <p class="admin-bloque__texto" data-gestionar-documento>Sin documento registrado.</p>
+            <form class="admin-form-archivo" data-form-documento novalidate>
+              <label class="campo__etiqueta" for="input-documento">Archivo PDF (máx. 25 MB)</label>
+              <input id="input-documento" type="file" name="documento" accept="application/pdf,.pdf" required>
+              <div class="admin-form-archivo__acciones">
+                <button class="boton boton--pequeno" type="submit">Subir documento</button>
+                <button class="boton boton--fantasma boton--pequeno" type="button" data-quitar-documento>Quitar documento</button>
+              </div>
+            </form>
+            <p class="admin-bloque__texto">Solo los préstamos vigentes de este libro pueden abrir el lector digital.</p>
+          </section>
+        </div>
+
+        <section class="admin-bloque" aria-labelledby="titulo-bloque-ejemplares">
+          <h3 id="titulo-bloque-ejemplares">Ejemplares</h3>
+          <div class="admin-tabla-envoltura">
+            <table class="admin-tabla">
+              <thead>
+                <tr>
+                  <th>Código</th>
+                  <th>Estado</th>
+                  <th>Préstamo activo</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody data-gestionar-ejemplares></tbody>
+            </table>
+          </div>
+
+          <form class="admin-form-en-linea" data-form-ejemplar novalidate>
+            <div class="campo">
+              <label for="ejemplar-codigo">Nuevo ejemplar</label>
+              <input id="ejemplar-codigo" name="codigo" type="text" maxlength="40" placeholder="Ej. EJ-001" spellcheck="false" required>
+            </div>
+            <div class="campo">
+              <label for="ejemplar-estado">Estado inicial</label>
+              <select id="ejemplar-estado" name="estado">
+                <option value="disponible">Disponible</option>
+                <option value="mantenimiento">Mantenimiento</option>
+                <option value="baja">Baja</option>
+              </select>
+            </div>
+            <button class="boton boton--pequeno" type="submit">Agregar ejemplar</button>
+          </form>
+
+          <p class="admin-alerta admin-alerta--error" data-gestionar-error role="alert" hidden></p>
+        </section>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Diálogo: estudiante -->
+  <dialog class="admin-dialogo" id="dialogo-estudiante" aria-labelledby="titulo-dialogo-estudiante">
+    <div class="admin-dialogo__caja">
+      <header class="admin-dialogo__cabecera">
+        <div>
+          <p class="etiqueta">Comunidad lectora</p>
+          <h2 id="titulo-dialogo-estudiante" data-titulo-dialogo-estudiante>Nuevo estudiante</h2>
+        </div>
+        <button class="admin-icono-boton" type="button" data-cerrar-dialogo aria-label="Cerrar">✕</button>
+      </header>
+      <div class="admin-dialogo__cuerpo">
+        <form class="admin-formulario" data-form-estudiante novalidate>
+          <input type="hidden" name="id">
+          <div class="campo">
+            <label for="estudiante-cedula">Cédula</label>
+            <input id="estudiante-cedula" name="cedula" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="10 dígitos" required>
+          </div>
+          <div class="admin-formulario__rejilla">
+            <div class="campo">
+              <label for="estudiante-nombres">Nombres</label>
+              <input id="estudiante-nombres" name="nombres" type="text" maxlength="60" required>
+            </div>
+            <div class="campo">
+              <label for="estudiante-apellidos">Apellidos</label>
+              <input id="estudiante-apellidos" name="apellidos" type="text" maxlength="60" required>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="estudiante-curso">Curso</label>
+            <select id="estudiante-curso" name="curso" data-campo-curso required></select>
+          </div>
+          <p class="admin-alerta admin-alerta--error" data-error-estudiante role="alert" hidden></p>
+          <div class="admin-dialogo__pie">
+            <button class="boton boton--fantasma" type="button" data-cerrar-dialogo>Cancelar</button>
+            <button class="boton" type="submit">Guardar estudiante</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Diálogo: nuevo préstamo -->
+  <dialog class="admin-dialogo" id="dialogo-prestamo" aria-labelledby="titulo-dialogo-prestamo">
+    <div class="admin-dialogo__caja">
+      <header class="admin-dialogo__cabecera">
+        <div>
+          <p class="etiqueta">Circulación</p>
+          <h2 id="titulo-dialogo-prestamo">Nuevo préstamo</h2>
+        </div>
+        <button class="admin-icono-boton" type="button" data-cerrar-dialogo aria-label="Cerrar">✕</button>
+      </header>
+      <div class="admin-dialogo__cuerpo">
+        <form class="admin-formulario" data-form-prestamo novalidate>
+          <p class="admin-formulario__nota">
+            El estudiante debe estar registrado previamente en la sección Estudiantes. Las reglas de
+            préstamo vigentes se aplican automáticamente.
+          </p>
+          <div class="campo">
+            <label for="prestamo-cedula">Cédula del estudiante</label>
+            <input id="prestamo-cedula" name="cedula" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="10 dígitos" required>
+          </div>
+          <div class="campo">
+            <label for="prestamo-libro">Libro</label>
+            <select id="prestamo-libro" name="libroId" data-campo-libro required></select>
+          </div>
+          <div class="campo">
+            <label for="prestamo-dias">Días de préstamo</label>
+            <input id="prestamo-dias" name="dias" type="number" min="1" step="1" required>
+          </div>
+          <p class="admin-alerta admin-alerta--error" data-error-prestamo role="alert" hidden></p>
+          <div class="admin-dialogo__pie">
+            <button class="boton boton--fantasma" type="button" data-cerrar-dialogo>Cancelar</button>
+            <button class="boton" type="submit">Registrar préstamo</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Diálogo: detalle de préstamo -->
+  <dialog class="admin-dialogo admin-dialogo--ancho" id="dialogo-prestamo-detalle" aria-labelledby="titulo-detalle-prestamo">
+    <div class="admin-dialogo__caja">
+      <header class="admin-dialogo__cabecera">
+        <div>
+          <p class="etiqueta">Detalle del préstamo</p>
+          <h2 id="titulo-detalle-prestamo" data-detalle-titulo>Préstamo</h2>
+        </div>
+        <button class="admin-icono-boton" type="button" data-cerrar-dialogo aria-label="Cerrar">✕</button>
+      </header>
+      <div class="admin-dialogo__cuerpo">
+        <dl class="admin-detalle-rejilla" data-detalle-prestamo></dl>
+
+        <p class="admin-alerta admin-alerta--info" data-detalle-aviso hidden></p>
+
+        <div class="admin-detalle-acciones">
+          <button class="boton boton--pequeno" type="button" data-accion-renovar>Renovar préstamo</button>
+        </div>
+
+        <form class="admin-formulario" data-form-devolucion novalidate>
+          <div class="campo">
+            <label for="devolucion-observaciones">Observaciones de devolución (opcional)</label>
+            <textarea id="devolucion-observaciones" name="observaciones" maxlength="500" placeholder="Estado del ejemplar, incidencias, etc."></textarea>
+          </div>
+          <p class="admin-alerta admin-alerta--error" data-error-detalle role="alert" hidden></p>
+          <div class="admin-dialogo__pie">
+            <button class="boton boton--fantasma" type="button" data-cerrar-dialogo>Cerrar</button>
+            <button class="boton boton--exito" type="submit" data-accion-devolver>Registrar devolución</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Diálogo: confirmación -->
+  <dialog class="admin-dialogo" id="dialogo-confirmar" aria-labelledby="titulo-confirmar">
+    <div class="admin-dialogo__caja">
+      <header class="admin-dialogo__cabecera">
+        <div>
+          <p class="etiqueta">Confirmación</p>
+          <h2 id="titulo-confirmar" data-confirmar-titulo>¿Confirmas esta acción?</h2>
+        </div>
+        <button class="admin-icono-boton" type="button" data-cerrar-dialogo aria-label="Cerrar">✕</button>
+      </header>
+      <div class="admin-dialogo__cuerpo">
+        <p class="admin-bloque__texto" data-confirmar-texto></p>
+        <div class="admin-dialogo__pie">
+          <button class="boton boton--fantasma" type="button" data-cerrar-dialogo>Cancelar</button>
+          <button class="boton boton--peligro" type="button" data-confirmar-aceptar>Confirmar</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="admin-toasts" data-toasts aria-live="polite" aria-atomic="false"></div>
+</body>
+</html>

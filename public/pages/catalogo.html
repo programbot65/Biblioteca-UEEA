@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Consulta todos los títulos de la Biblioteca UEEA. Busca por título, autor o código y filtra por categoría y disponibilidad.">
+  <meta name="description" content="Consulta todos los títulos de la Biblioteca UEEA. Busca por título, autor o categoría, filtra por categoría y disponibilidad, y solicita tu préstamo en línea.">
   <meta name="theme-color" content="#030816">
   <title>Catálogo | Biblioteca UEEA</title>
   <link rel="icon" type="image/svg+xml" href="/img/logo-biblioteca.svg">
@@ -20,10 +20,12 @@
   <header class="cabecera" data-cabecera data-menu-abierto="false">
     <div class="cabecera__interior contenedor">
       <a class="marca" href="/" aria-label="Biblioteca UEEA, ir al inicio">
-        <img class="marca__icono" src="/img/logo-biblioteca.svg" alt="" width="41" height="41">
+        <span class="marca__logo">
+          <img src="/img/logo-ueea.webp" alt="" width="44" height="44">
+        </span>
         <span class="marca__texto">
-          <strong>Biblioteca</strong>
-          <span>UEEA</span>
+          <strong>Biblioteca UEEA</strong>
+          <span>Unidad Educativa Ecuatoriana Austriaca</span>
         </span>
       </a>
 
@@ -36,12 +38,9 @@
         <ul class="navegacion__lista">
           <li><a class="navegacion__enlace" href="/">Inicio</a></li>
           <li><a class="navegacion__enlace" href="/pages/catalogo" aria-current="page">Catálogo</a></li>
-          <li><a class="navegacion__enlace" href="/#prestamos">Préstamos</a></li>
+          <li><a class="navegacion__enlace" href="/pages/solicitar-prestamo">Solicitar préstamo</a></li>
+          <li><a class="navegacion__enlace" href="/pages/consulta-prestamo">Consultar préstamo</a></li>
         </ul>
-        <a class="boton boton--pequeno" href="/pages/catalogo">
-          Explorar catálogo
-          <span aria-hidden="true">↗</span>
-        </a>
       </nav>
     </div>
   </header>
@@ -57,8 +56,9 @@
         <p class="etiqueta">Catálogo público</p>
         <h1 id="titulo-catalogo">Encuentra tu <span class="texto-degradado">próxima lectura</span></h1>
         <p class="catalogo-heroe__descripcion">
-          Explora todos los títulos de la Biblioteca UEEA. Busca por título, autor o código,
-          filtra por categoría y revisa la disponibilidad de cada ejemplar.
+          Explora todos los títulos de la Biblioteca UEEA. Busca por título, autor, categoría o código,
+          filtra por categoría y revisa la disponibilidad de cada ejemplar. Cuando encuentres tu libro,
+          podrás solicitar el préstamo en línea desde su ficha.
         </p>
       </div>
     </section>
@@ -74,7 +74,7 @@
                   <circle cx="11" cy="11" r="7"></circle>
                   <path d="m20 20-3.5-3.5"></path>
                 </svg>
-                <input id="filtro-q" name="q" type="search" maxlength="100" placeholder="Título, autor o código…" autocomplete="off" data-filtro-q>
+                <input id="filtro-q" name="q" type="search" maxlength="100" placeholder="Título, autor, categoría o código…" autocomplete="off" data-filtro-q>
               </div>
             </div>
 
@@ -138,7 +138,7 @@
             </svg>
           </span>
           <h2 data-vacio-titulo>No encontramos coincidencias</h2>
-          <p data-vacio-texto>Prueba con otro título, autor o código, o quita algunos filtros para ampliar la búsqueda.</p>
+          <p data-vacio-texto>Prueba con otro título, autor, categoría o código, o quita algunos filtros para ampliar la búsqueda.</p>
           <div class="acciones">
             <button class="boton boton--pequeno" type="button" data-vacio-limpiar>Limpiar filtros</button>
             <a class="boton boton--secundario boton--pequeno" href="/">Volver al inicio</a>
@@ -183,10 +183,12 @@
       <div class="pie__interior">
         <div class="pie__marca">
           <a class="marca" href="/" aria-label="Biblioteca UEEA, ir al inicio">
-            <img class="marca__icono" src="/img/logo-biblioteca.svg" alt="" width="41" height="41">
+            <span class="marca__logo marca__logo--pie">
+              <img src="/img/logo-ueea.webp" alt="" width="44" height="44">
+            </span>
             <span class="marca__texto">
-              <strong>Biblioteca</strong>
-              <span>UEEA</span>
+              <strong>Biblioteca UEEA</strong>
+              <span>Unidad Educativa Ecuatoriana Austriaca</span>
             </span>
           </a>
           <p>Un espacio para descubrir, aprender y compartir el placer de la lectura en la Unidad Educativa Ecuatoriana Austriaca.</p>
@@ -197,7 +199,8 @@
           <ul class="pie__lista">
             <li><a href="/">Inicio</a></li>
             <li><a href="/pages/catalogo">Catálogo</a></li>
-            <li><a href="/#prestamos">Reglas de préstamo</a></li>
+            <li><a href="/pages/solicitar-prestamo">Solicitar préstamo</a></li>
+            <li><a href="/pages/consulta-prestamo">Consultar préstamo</a></li>
           </ul>
         </div>
 
@@ -206,7 +209,7 @@
           <ul class="pie__lista">
             <li><span>Unidad Educativa Ecuatoriana Austriaca</span></li>
             <li><span>Colección escolar y juvenil</span></li>
-            <li><span>Consulta abierta, sin registro</span></li>
+            <li><span>Catálogo abierto, sin registro</span></li>
           </ul>
         </div>
       </div>

@@ -32,7 +32,8 @@
 .marca {
   display: inline-flex;
   align-items: center;
-  gap: 0.72rem;
+  gap: 0.75rem;
+  min-width: 0;
   color: var(--tinta);
   text-decoration: none;
 }
@@ -41,37 +42,64 @@
   color: var(--tinta);
 }
 
-.marca__icono {
-  width: 2.55rem;
-  height: 2.55rem;
-  filter: drop-shadow(0 0 14px rgba(34, 211, 238, 0.25));
-  transition: transform 220ms ease, filter 220ms ease;
+/* Logo oficial dentro de un contenedor claro para conservar su fondo blanco. */
+.marca__logo {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.85rem;
+  height: 2.85rem;
+  padding: 0.2rem;
+  overflow: hidden;
+  border-radius: 0.82rem;
+  background: #ffffff;
+  box-shadow:
+    0 8px 22px rgba(2, 8, 24, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.18);
+  transition: transform 220ms ease, box-shadow 220ms ease;
 }
 
-.marca:hover .marca__icono {
-  filter: drop-shadow(0 0 20px rgba(139, 92, 246, 0.45));
-  transform: rotate(-4deg) scale(1.04);
+.marca__logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.marca:hover .marca__logo {
+  box-shadow:
+    0 12px 28px rgba(2, 8, 24, 0.55),
+    0 0 0 1px rgba(103, 232, 249, 0.4);
+  transform: translateY(-1px);
+}
+
+.marca__logo--pie {
+  width: 2.95rem;
+  height: 2.95rem;
 }
 
 .marca__texto {
   display: flex;
   flex-direction: column;
-  line-height: 1.05;
+  min-width: 0;
+  line-height: 1.1;
 }
 
 .marca__texto strong {
   font-family: var(--fuente-titulos);
-  font-size: 1.02rem;
+  font-size: 1.04rem;
   font-weight: 650;
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .marca__texto span {
-  margin-top: 0.16rem;
-  color: var(--acento);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.28em;
+  margin-top: 0.18rem;
+  color: var(--tinta-tenue);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  line-height: 1.3;
 }
 
 .navegacion {
@@ -270,18 +298,22 @@
 
 /* ---------- Adaptación ---------- */
 
-@media (max-width: 980px) {
+@media (max-width: 1040px) {
   .navegacion {
     gap: 0.9rem;
   }
 
   .navegacion__enlace {
-    padding-inline: 0.65rem;
-    font-size: 0.86rem;
+    padding-inline: 0.68rem;
+    font-size: 0.87rem;
   }
 
   .navegacion .boton {
     padding-inline: 0.9rem;
+  }
+
+  .marca__texto span {
+    font-size: 0.56rem;
   }
 }
 
@@ -352,8 +384,32 @@
 }
 
 @media (max-width: 560px) {
+  .cabecera__interior {
+    gap: 0.75rem;
+  }
+
+  .marca {
+    gap: 0.6rem;
+  }
+
+  .marca__logo {
+    width: 2.55rem;
+    height: 2.55rem;
+    border-radius: 0.72rem;
+  }
+
+  .marca__logo--pie {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
   .marca__texto strong {
-    font-size: 0.95rem;
+    font-size: 0.96rem;
+  }
+
+  .marca__texto span {
+    font-size: 0.54rem;
+    letter-spacing: 0.02em;
   }
 
   .pie__interior {

@@ -43,6 +43,8 @@ CREATE TABLE IF NOT EXISTS ejemplares (
 CREATE TABLE IF NOT EXISTS estudiantes (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   cedula TEXT NOT NULL UNIQUE,
+  nombres TEXT,
+  apellidos TEXT,
   nombre TEXT NOT NULL,
   nombre_normalizado TEXT NOT NULL,
   curso TEXT NOT NULL,
@@ -115,6 +117,46 @@ CREATE TABLE IF NOT EXISTS configuracion (
   actualizado_en TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
+CREATE TABLE IF NOT EXISTS historial_movimientos (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  tipo TEXT NOT NULL CHECK (tipo IN (
+    'prestamo_creado',
+    'prestamo_renovado',
+    'prestamo_devuelto',
+    'lectura_habilitada',
+    'libro_creado',
+    'libro_actualizado',
+    'libro_desactivado',
+    'libro_restaurado',
+    'libro_eliminado',
+    'portada_actualizada',
+    'portada_eliminada',
+    'documento_actualizado',
+    'documento_eliminado',
+    'ejemplar_creado',
+    'ejemplar_actualizado',
+    'ejemplar_eliminado',
+    'categoria_creada',
+    'categoria_actualizada',
+    'categoria_eliminada',
+    'estudiante_creado',
+    'estudiante_actualizado',
+    'estudiante_eliminado',
+    'configuracion_actualizada',
+    'sesion_iniciada',
+    'administrador_creado',
+    'administrador_actualizado'
+  )),
+  descripcion TEXT NOT NULL,
+  administrador_id INTEGER REFERENCES administradores(id) ON UPDATE CASCADE ON DELETE SET NULL,
+  estudiante_id INTEGER REFERENCES estudiantes(id) ON UPDATE CASCADE ON DELETE SET NULL,
+  libro_id INTEGER REFERENCES libros(id) ON UPDATE CASCADE ON DELETE SET NULL,
+  ejemplar_id INTEGER REFERENCES ejemplares(id) ON UPDATE CASCADE ON DELETE SET NULL,
+  prestamo_id INTEGER REFERENCES prestamos(id) ON UPDATE CASCADE ON DELETE SET NULL,
+  detalles TEXT,
+  creado_en TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
 CREATE INDEX IF NOT EXISTS idx_libros_categoria ON libros(categoria_id);
 CREATE INDEX IF NOT EXISTS idx_libros_activo ON libros(activo);
 CREATE INDEX IF NOT EXISTS idx_libros_titulo ON libros(titulo_normalizado);
@@ -128,8 +170,12 @@ CREATE INDEX IF NOT EXISTS idx_prestamos_estado ON prestamos(estado);
 CREATE INDEX IF NOT EXISTS idx_prestamos_limite ON prestamos(fecha_limite);
 CREATE INDEX IF NOT EXISTS idx_devoluciones_fecha ON devoluciones(fecha);
 CREATE INDEX IF NOT EXISTS idx_sesiones_expira ON sesiones_admin(expira_en);
+CREATE INDEX IF NOT EXISTS idx_historial_creado ON historial_movimientos(creado_en);
+CREATE INDEX IF NOT EXISTS idx_historial_tipo ON historial_movimientos(tipo);
+CREATE INDEX IF NOT EXISTS idx_accesos_prestamo ON accesos_lectura(prestamo_id);
+CREATE INDEX IF NOT EXISTS idx_estudiantes_cedula ON estudiantes(cedula);
 
 CREATE UNIQUE INDEX IF NOT EXISTS idx_prestamos_ejemplar_activo
   ON prestamos(ejemplar_id) WHERE estado = 'activo';
 
-PRAGMA user_version = 1;
+PRAGMA user_version = 2;

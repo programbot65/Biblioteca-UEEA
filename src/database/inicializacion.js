@@ -7,6 +7,8 @@ import { obtenerDb } from './conexion.js';
 const carpetaActual = path.dirname(fileURLToPath(import.meta.url));
 const rutaEsquema = path.join(carpetaActual, 'esquema.sql');
 
+export const VERSION_ESQUEMA = 2;
+
 const CONFIGURACION_INICIAL = [
   {
     clave: 'max_libros_por_estudiante',
@@ -40,28 +42,57 @@ const CONFIGURACION_INICIAL = [
   }
 ];
 
+function tieneColumna(db, tabla, columna) {
+  return db
+    .pragma(`table_info(${tabla})`)
+    .some((fila) => fila.name === columna);
+}
+
+/**
+ * Inicializa la base de datos y aplica migraciones incrementales sin borrar datos.
+ * Una base creada con el esquema v1 se actualiza a v2 en la misma transacción.
+ */
 export function inicializarBase() {
   const db = obtenerDb();
-  const version = db.pragma('user_version', { simple: true });
+  const versionAnterior = db.pragma('user_version', { simple: true });
 
-  if (version > 1) {
+  if (versionAnterior > VERSION_ESQUEMA) {
     throw new Error('La base de datos pertenece a una versión más nueva del sistema.');
   }
 
   const esquema = fs.readFileSync(rutaEsquema, 'utf8');
-  db.exec(esquema);
 
-  const insertar = db.prepare(
-    'INSERT OR IGNORE INTO configuracion (clave, valor, descripcion) VALUES (?, ?, ?)'
-  );
+  const prepararBase = db.transaction(() => {
+    // El esquema usa CREATE ... IF NOT EXISTS, por lo que es seguro reejecutarlo.
+    db.exec(esquema);
 
-  const guardarConfiguracion = db.transaction(() => {
-    for (const item of CONFIGURACION_INICIAL) {
-      insertar.run(item.clave, item.valor, item.descripcion);
+    const insertarConfiguracion = db.prepare(
+      'INSERT OR IGNORE INTO configuracion (clave, valor, descripcion) VALUES (?, ?, ?)'
+    );
+
+    if (!tieneColumna(db, 'estudiantes', 'nombres')) {
+      db.exec('ALTER TABLE estudiantes ADD COLUMN nombres TEXT');
     }
+
+    if (!tieneColumna(db, 'estudiantes', 'apellidos')) {
+      db.exec('ALTER TABLE estudiantes ADD COLUMN apellidos TEXT');
+    }
+
+    // Migración de datos v1: el nombre completo pasa a ser el campo "nombres".
+    db.exec(`
+      UPDATE estudiantes
+         SET nombres = nombre
+       WHERE nombres IS NULL OR trim(nombres) = ''
+    `);
+
+    for (const item of CONFIGURACION_INICIAL) {
+      insertarConfiguracion.run(item.clave, item.valor, item.descripcion);
+    }
+
+    db.pragma(`user_version = ${VERSION_ESQUEMA}`);
   });
 
-  guardarConfiguracion();
+  prepararBase();
 
   fs.mkdirSync(path.join(config.storageDir, 'portadas'), { recursive: true });
   fs.mkdirSync(path.join(config.storageDir, 'documentos'), { recursive: true });

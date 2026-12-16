@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#030816">
+  <title>Acceso administrativo | Biblioteca UEEA</title>
+  <link rel="icon" type="image/svg+xml" href="/img/logo-biblioteca.svg">
+  <link rel="stylesheet" href="/css/global.css">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+  <script type="module" src="/admin/js/login.js"></script>
+</head>
+<body class="admin-login" data-page="admin-login">
+  <main class="admin-login__marco">
+    <section class="admin-login__panel panel panel--destacado" aria-labelledby="titulo-login">
+      <div class="admin-login__marca">
+        <span class="marca__logo marca__logo--grande">
+          <img src="/img/logo-ueea.webp" alt="Logo de la Unidad Educativa Ecuatoriana Austriaca" width="72" height="72">
+        </span>
+        <div>
+          <p class="etiqueta">Panel administrativo</p>
+          <h1 id="titulo-login">Biblioteca UEEA</h1>
+          <p class="admin-login__institucion">Unidad Educativa Ecuatoriana Austriaca</p>
+        </div>
+      </div>
+
+      <p class="admin-login__ayuda">
+        Acceso exclusivo para el personal autorizado de la biblioteca. Ingresa tus credenciales para
+        gestionar el catálogo, los préstamos, los estudiantes y las reglas de préstamo.
+      </p>
+
+      <form class="admin-login__form" data-form-login novalidate>
+        <div class="campo">
+          <label for="login-usuario">Usuario</label>
+          <input
+            id="login-usuario"
+            name="usuario"
+            type="text"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="30"
+            required
+            autofocus
+          >
+        </div>
+
+        <div class="campo">
+          <label for="login-password">Contraseña</label>
+          <input
+            id="login-password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            maxlength="128"
+            required
+          >
+        </div>
+
+        <p class="admin-alerta admin-alerta--error" data-error-login role="alert" hidden></p>
+
+        <button class="boton boton--bloque" type="submit" data-boton-login>Iniciar sesión</button>
+      </form>
+
+      <p class="admin-login__pie"><a href="/">Volver al catálogo público</a></p>
+    </section>
+  </main>
+</body>
+</html>
