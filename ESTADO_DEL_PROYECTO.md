@@ -1,6 +1,6 @@
 # ESTADO DEL PROYECTO — Biblioteca UEEA
 
-**Última actualización:** 2026-12-15
+**Última actualización:** 2026-12-16
 **Ubicación del proyecto:** `C:\Users\luisa\Downloads\Mi pag web\biblioteca-ueea`
 **Estado del proyecto:** **COMPLETO — LISTO PARA PRESENTACIÓN.**
 **Etapa actual:** Etapa 7 — Pruebas y cierre, terminada.
@@ -252,7 +252,7 @@ biblioteca-ueea/
 ## 10. Lo que no cambió
 
 - La base real `storage/biblioteca.db` no se modificó durante las pruebas: todas usaron bases temporales.
-- No se hizo commit ni push: los cambios siguen locales, como pidió la usuaria.
+- Cambios publicados en `main` mediante el commit `e7eb3c4` y el merge `bd38c6e`, conservando los dos commits remotos previos.
 - Los datos privados (cédulas, contraseñas, sesiones, bases locales, PDF, portadas y respaldos) no están en la documentación ni en Git.
 
 ---
@@ -265,7 +265,7 @@ biblioteca-ueea/
 2. Registrar los libros, ejemplares y PDF reales de la biblioteca desde el panel.
 3. Revisar el sistema con datos reales y ajustar textos o reglas si la institución lo necesita.
 4. Decidir si se publica en un servidor o red local (requiere HTTPS y `COOKIE_SECURE=1` si sale de la computadora).
-5. Autorizar, si se desea, las operaciones de Git (commit/push al repositorio `programbot65/Biblioteca-UEEA`).
+5. Los cambios actuales ya están publicados y sincronizados en `main` del repositorio `programbot65/Biblioteca-UEEA`.
 
 ### Verificación de cierre
 
@@ -273,7 +273,7 @@ biblioteca-ueea/
 - E2E en navegador real → 17/17 pasos.
 - Sin errores de consola, CSP, PDF.js ni desbordes responsive.
 - `README.md` y este archivo actualizados.
-- Sin scripts temporales ni artefactos de prueba en el proyecto.
+- Se conserva `scripts/_ui-demo.mjs`; las pruebas usan bases temporales y no dejan artefactos de prueba.
 
 ---
 
@@ -287,4 +287,4 @@ biblioteca-ueea/
 6. **No usar `localStorage` para datos importantes.** La sesión es cookie HttpOnly y el token de lectura va en el fragmento de la URL.
 7. **Tokens de lectura:** cada consulta pública vigente rota el token; el anterior queda inválido. No consultar dos veces si se va a abrir un enlace ya mostrado.
 8. **Base real:** `storage/biblioteca.db` está vacía y en v1; se migra a v2 al primer arranque. Las pruebas nunca la abren.
-9. **Git:** sin operaciones hasta que la usuaria lo pida.
+9. **Git:** realizar commit/push solo con autorización expresa de la usuaria.
