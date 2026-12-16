@@ -288,3 +288,14 @@ biblioteca-ueea/
 7. **Tokens de lectura:** cada consulta pública vigente rota el token; el anterior queda inválido. No consultar dos veces si se va a abrir un enlace ya mostrado.
 8. **Base real:** `storage/biblioteca.db` está vacía y en v1; se migra a v2 al primer arranque. Las pruebas nunca la abren.
 9. **Git:** realizar commit/push solo con autorización expresa de la usuaria.
+
+---
+
+## 12. Mejora final: portada desde el formulario de libro (2026-12-16)
+
+- El diálogo «Nuevo libro» / «Editar libro» incluye un campo de portada opcional con vista previa, cambio de imagen y opción de quitar la selección (o la portada actual) antes de guardar.
+- Al guardar, el libro se registra primero y la imagen se sube reutilizando `POST /api/admin/libros/:id/portada`; si se quitó una portada existente se usa `DELETE /api/admin/libros/:id/portada`. No hay endpoints ni sistemas duplicados.
+- Formatos aceptados: JPG, PNG, WebP, GIF y AVIF (máx. 5 MB), comprobados en el navegador y por magic bytes en el servidor.
+- La tabla de libros del panel muestra la miniatura de la portada; el catálogo público la sigue mostrando mediante `/api/libros/:id/portada`.
+- No se modificó el backend, el esquema de la base de datos ni las rutas existentes (solo HTML, JavaScript y CSS del panel).
+- Verificación: `npm test` → 59/59 correctas; prueba funcional en navegador (crear libro con portada, reemplazarla y quitarla) sin errores de consola.

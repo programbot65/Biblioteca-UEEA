@@ -22,6 +22,9 @@ const LIMITE_ESTUDIANTES = 10;
 const LIMITE_PRESTAMOS = 10;
 const LIMITE_HISTORIAL = 15;
 
+const TIPOS_PORTADA = new Set(['image/jpeg', 'image/png', 'image/webp', 'image/gif', 'image/avif']);
+const MAX_PORTADA_BYTES = 5 * 1024 * 1024;
+
 const ETIQUETAS_HISTORIAL = {
   libro_creado: 'Libro creado',
   libro_actualizado: 'Libro actualizado',
@@ -65,6 +68,8 @@ const estado = {
     historial: { q: '', tipo: '' }
   }
 };
+
+const portadaFormulario = { actual: null, objetoUrl: null, quitar: false };
 
 /* ------------------------------------------------------------------ */
 /* Utilidades                                                          */
@@ -566,6 +571,13 @@ function renderizarTablaLibros(libros) {
     const fila = el('tr');
 
     const celdaTitulo = el('td');
+    if (libro.portada) {
+      const miniatura = el('img', 'admin-tabla__portada');
+      miniatura.src = libro.portada;
+      miniatura.alt = '';
+      miniatura.loading = 'lazy';
+      celdaTitulo.append(miniatura);
+    }
     celdaTitulo.append(
       el('strong', '', libro.titulo),
       el('small', '', `${libro.autor} · ${libro.codigo}`)
@@ -655,6 +667,38 @@ async function cargarLibros() {
   });
 }
 
+function liberarPreviaPortada() {
+  if (!portadaFormulario.objetoUrl) return;
+  URL.revokeObjectURL(portadaFormulario.objetoUrl);
+  portadaFormulario.objetoUrl = null;
+}
+
+function refrescarPreviaPortada() {
+  const dialogo = $('#dialogo-libro');
+  if (!dialogo) return;
+
+  const imagen = $('[data-portada-previa]', dialogo);
+  const vacia = $('[data-portada-vacia]', dialogo);
+  const boton = $('[data-quitar-portada-form]', dialogo);
+  const url = portadaFormulario.objetoUrl || (portadaFormulario.quitar ? null : portadaFormulario.actual);
+
+  if (url) {
+    imagen.src = url;
+    imagen.hidden = false;
+    vacia.hidden = true;
+  } else {
+    imagen.removeAttribute('src');
+    imagen.hidden = true;
+    vacia.hidden = false;
+    vacia.textContent =
+      portadaFormulario.quitar && portadaFormulario.actual
+        ? 'La portada se quitará al guardar'
+        : 'Sin portada seleccionada';
+  }
+
+  if (boton) boton.disabled = !url && !portadaFormulario.quitar;
+}
+
 async function abrirDialogoLibro(libro = null) {
   try {
     const { datos: categorias } = await api('/api/admin/categorias');
@@ -684,6 +728,11 @@ async function abrirDialogoLibro(libro = null) {
     selectCategoria.value = libro?.categoria?.id
       ? String(libro.categoria.id)
       : String(categorias[0].id);
+
+    liberarPreviaPortada();
+    portadaFormulario.actual = libro?.portada ?? null;
+    portadaFormulario.quitar = false;
+    refrescarPreviaPortada();
 
     $('[data-titulo-dialogo-libro]', dialogo).textContent = libro ? 'Editar libro' : 'Nuevo libro';
     mostrarError($('[data-error-libro]', dialogo), '');
@@ -1576,6 +1625,28 @@ function enlazarEventos() {
   /* Libros */
   $('[data-nuevo-libro]')?.addEventListener('click', () => abrirDialogoLibro());
 
+  const inputPortadaLibro = $('[data-form-libro] input[name="portada"]');
+  inputPortadaLibro?.addEventListener('change', () => {
+    liberarPreviaPortada();
+    if (inputPortadaLibro.files?.length) {
+      portadaFormulario.quitar = false;
+      portadaFormulario.objetoUrl = URL.createObjectURL(inputPortadaLibro.files[0]);
+    }
+    refrescarPreviaPortada();
+  });
+
+  $('[data-quitar-portada-form]')?.addEventListener('click', () => {
+    if (inputPortadaLibro?.files?.length) {
+      inputPortadaLibro.value = '';
+      liberarPreviaPortada();
+    } else if (portadaFormulario.actual) {
+      portadaFormulario.quitar = !portadaFormulario.quitar;
+    }
+    refrescarPreviaPortada();
+  });
+
+  $('#dialogo-libro')?.addEventListener('close', liberarPreviaPortada);
+
   const formFiltrosLibros = $('[data-form-filtros-libros]');
   formFiltrosLibros?.addEventListener('submit', (evento) => {
     evento.preventDefault();
@@ -1614,18 +1685,62 @@ function enlazarEventos() {
       return;
     }
 
+    const archivoPortada = campo(formLibro, 'portada').files?.[0] ?? null;
+
+    if (archivoPortada && !TIPOS_PORTADA.has(archivoPortada.type)) {
+      mostrarError(cajaError, 'La portada debe ser una imagen JPG, PNG, WebP, GIF o AVIF.');
+      return;
+    }
+
+    if (archivoPortada && archivoPortada.size > MAX_PORTADA_BYTES) {
+      mostrarError(cajaError, 'La portada no puede superar los 5 MB.');
+      return;
+    }
+
     const boton = $('button[type="submit"]', formLibro);
     mostrarError(cajaError, '');
 
     try {
-      await conBotonOcupado(boton, 'Guardando…', () =>
+      const { datos: libroGuardado } = await conBotonOcupado(boton, 'Guardando…', () =>
         api(id ? `/api/admin/libros/${id}` : '/api/admin/libros', {
           method: id ? 'PUT' : 'POST',
           body: cuerpo
         })
       );
+
+      let errorPortada = '';
+
+      if (archivoPortada) {
+        const formularioPortada = new FormData();
+        formularioPortada.append('portada', archivoPortada);
+        try {
+          await apiArchivo(`/api/admin/libros/${libroGuardado.id}/portada`, formularioPortada);
+        } catch (error) {
+          errorPortada = error.message;
+        }
+      } else if (portadaFormulario.quitar && portadaFormulario.actual) {
+        try {
+          await api(`/api/admin/libros/${libroGuardado.id}/portada`, { method: 'DELETE' });
+        } catch (error) {
+          errorPortada = error.message;
+        }
+      }
+
+      if (errorPortada) {
+        campo(formLibro, 'id').value = String(libroGuardado.id);
+        $('[data-titulo-dialogo-libro]', dialogo).textContent = 'Editar libro';
+        portadaFormulario.actual = libroGuardado.portada ?? portadaFormulario.actual;
+        portadaFormulario.quitar = false;
+        mostrarError(
+          cajaError,
+          `El libro se guardó, pero la portada no se pudo actualizar: ${errorPortada}`
+        );
+        await cargarLibros();
+        return;
+      }
+
       cerrar(dialogo);
-      notificar(id ? 'Libro actualizado.' : 'Libro creado. Ya puedes subir su portada, documento y ejemplares.');
+      notificar(id ? 'Libro actualizado.' : 'Libro creado.');
       await cargarLibros();
     } catch (error) {
       mostrarError(cajaError, error.message);

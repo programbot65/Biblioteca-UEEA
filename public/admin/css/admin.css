@@ -614,6 +614,17 @@
   white-space: nowrap;
 }
 
+.admin-tabla__portada {
+  display: block;
+  width: 2.6rem;
+  aspect-ratio: 2 / 3;
+  margin-bottom: 0.3rem;
+  object-fit: cover;
+  border: 1px solid var(--borde);
+  border-radius: 0.35rem;
+  background: rgba(4, 10, 24, 0.55);
+}
+
 .admin-tabla__acciones {
   display: flex;
   flex-wrap: wrap;
@@ -923,6 +934,21 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.admin-portada--formulario {
+  margin-bottom: 0;
+}
+
+.admin-portada-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.admin-portada-form .admin-form-archivo {
+  flex: 1 1 12rem;
 }
 
 .admin-form-archivo {
