@@ -23,5 +23,8 @@
     "helmet": "^9.0.0",
     "multer": "^2.5.0",
     "pdfjs-dist": "^6.5.438"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.2.0": true
   }
 }

@@ -165,6 +165,11 @@ textarea {
   margin-inline: auto;
 }
 
+/* Deja espacio bajo la cabecera fija al saltar a un ancla. */
+:target {
+  scroll-margin-top: 5rem;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
@@ -447,7 +452,7 @@ textarea {
 
 .campo input::placeholder {
   color: var(--tinta-tenue);
-  opacity: 0.8;
+  opacity: 1;
 }
 
 .campo select option {
