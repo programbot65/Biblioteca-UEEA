@@ -7,7 +7,7 @@ import { obtenerDb } from './conexion.js';
 const carpetaActual = path.dirname(fileURLToPath(import.meta.url));
 const rutaEsquema = path.join(carpetaActual, 'esquema.sql');
 
-export const VERSION_ESQUEMA = 2;
+export const VERSION_ESQUEMA = 3;
 
 const CONFIGURACION_INICIAL = [
   {
@@ -76,6 +76,13 @@ export function inicializarBase() {
 
     if (!tieneColumna(db, 'estudiantes', 'apellidos')) {
       db.exec('ALTER TABLE estudiantes ADD COLUMN apellidos TEXT');
+    }
+
+    // Migración v2 -> v3: datos bibliográficos adicionales del inventario.
+    for (const columna of ['isbn', 'edicion', 'pais_ciudad', 'cdd', 'cut']) {
+      if (!tieneColumna(db, 'libros', columna)) {
+        db.exec(`ALTER TABLE libros ADD COLUMN ${columna} TEXT`);
+      }
     }
 
     // Migración de datos v1: el nombre completo pasa a ser el campo "nombres".

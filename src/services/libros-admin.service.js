@@ -75,6 +75,11 @@ function mapearLibro(fila) {
     editorial: fila.editorial,
     anioPublicacion: fila.anio_publicacion,
     descripcion: fila.descripcion,
+    isbn: fila.isbn,
+    edicion: fila.edicion,
+    paisCiudad: fila.pais_ciudad,
+    cdd: fila.cdd,
+    cut: fila.cut,
     categoria: {
       id: fila.categoria_id,
       nombre: fila.categoria_nombre
@@ -231,6 +236,11 @@ function leerDatosLibro(datos = {}) {
     max: 3000,
     multilinea: true
   });
+  const isbn = validarTextoOpcional(datos.isbn, { campo: 'ISBN', max: 20 });
+  const edicion = validarTextoOpcional(datos.edicion, { campo: 'edición', max: 40 });
+  const paisCiudad = validarTextoOpcional(datos.paisCiudad, { campo: 'país o ciudad', max: 120 });
+  const cdd = validarTextoOpcional(datos.cdd, { campo: 'clasificación CDD', max: 40 });
+  const cut = validarTextoOpcional(datos.cut, { campo: 'código CUT', max: 40 });
 
   let anioPublicacion = null;
 
@@ -251,6 +261,11 @@ function leerDatosLibro(datos = {}) {
     editorial,
     anioPublicacion,
     descripcion,
+    isbn,
+    edicion,
+    paisCiudad,
+    cdd,
+    cut,
     categoriaId: validarCategoria(datos.categoriaId)
   };
 }

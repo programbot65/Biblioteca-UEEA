@@ -1,6 +1,6 @@
 # ESTADO DEL PROYECTO — Biblioteca UEEA
 
-**Última actualización:** 2026-12-16
+**Última actualización:** 2026-12-17
 **Ubicación del proyecto:** `C:\Users\luisa\Downloads\Mi pag web\biblioteca-ueea`
 **Estado del proyecto:** **COMPLETO — LISTO PARA PRESENTACIÓN.**
 **Etapa actual:** Etapa 7 — Pruebas y cierre, terminada.
@@ -299,3 +299,28 @@ biblioteca-ueea/
 - La tabla de libros del panel muestra la miniatura de la portada; el catálogo público la sigue mostrando mediante `/api/libros/:id/portada`.
 - No se modificó el backend, el esquema de la base de datos ni las rutas existentes (solo HTML, JavaScript y CSS del panel).
 - Verificación: `npm test` → 59/59 correctas; prueba funcional en navegador (crear libro con portada, reemplazarla y quitarla) sin errores de consola.
+
+---
+
+## 13. Inventario bibliográfico importado (2026-12-17)
+
+**Fuente:** `BIBLIOTECA UEEA 2025 TRABAJO REALIZADO POR EL PASANTE MORAN CARLOS.xlsx` (11 hojas: `BIBLIOTECA` + una por área Dewey).
+
+**Resultado real de la importación:**
+
+| Dato | Cantidad |
+|---|---|
+| Registros leídos del Excel | 2427 |
+| Libros únicos en el catálogo | 866 |
+| Ejemplares físicos registrados | 1334 |
+| Categorías bibliográficas (Dewey) | 10 |
+| Libros con ISBN | 773 |
+| Libros con portada local | 188 |
+| Libros pendientes de portada (usan la provisional) | 678 |
+
+- Los registros repetidos entre la hoja `BIBLIOTECA` y las hojas por área corresponden a los mismos ejemplares físicos: se agruparon por ISBN o por título+autor y se tomó el máximo por hoja, sin sumar dos veces. Los volúmenes (`V1`, `V2`…) se conservan como ejemplares con su código.
+- **Migración v3** del esquema: columnas `isbn`, `edicion`, `pais_ciudad`, `cdd` y `cut` en `libros` (ALTER TABLE seguro; las bases existentes se migran solas sin perder datos).
+- **Portadas:** se buscaron con Open Library (ISBN y búsqueda por título/autor) y Google Books (descarga por ISBN). Se descartaron imágenes genéricas o repetidas y se optimizaron a WebP (máx. 600×900). Se guardan en `storage/portadas/` y se sirven por `/api/libros/:id/portada`, nunca por enlace externo.
+- **Proceso reanudable:** `npm run importar:biblioteca -- --excel="<ruta>"` (opciones `--simular`, `--sin-portadas`, `--reintentar`, `--limite`). La caché vive en `storage/importacion/` (ignorada por Git) y el informe con pendientes se guarda junto a ella.
+- **Seguridad:** se hizo respaldo de la base antes de importar; no se borró ni sobrescribió ningún registro previo; las 59 pruebas automáticas siguen pasando.
+- **Verificación en navegador:** catálogo público con 866 títulos y paginación de 73 páginas, búsqueda («quijote» → 5 resultados), filtros por categoría, ficha con portada y campos bibliográficos, y panel administrativo con 866 registros y edición de los datos importados.

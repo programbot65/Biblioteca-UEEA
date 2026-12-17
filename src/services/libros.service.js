@@ -198,6 +198,11 @@ export function obtenerLibro(idLibro) {
   return {
     ...mapearLibro(fila),
     descripcion: fila.descripcion,
+    isbn: fila.isbn,
+    edicion: fila.edicion,
+    paisCiudad: fila.pais_ciudad,
+    cdd: fila.cdd,
+    cut: fila.cut,
     categoria: {
       id: fila.categoria_id,
       nombre: fila.categoria_nombre,

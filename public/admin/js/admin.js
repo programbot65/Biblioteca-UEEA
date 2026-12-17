@@ -724,6 +724,11 @@ async function abrirDialogoLibro(libro = null) {
     campo(formulario, 'autor').value = libro?.autor ?? '';
     campo(formulario, 'editorial').value = libro?.editorial ?? '';
     campo(formulario, 'anioPublicacion').value = libro?.anioPublicacion ?? '';
+    campo(formulario, 'isbn').value = libro?.isbn ?? '';
+    campo(formulario, 'edicion').value = libro?.edicion ?? '';
+    campo(formulario, 'paisCiudad').value = libro?.paisCiudad ?? '';
+    campo(formulario, 'cdd').value = libro?.cdd ?? '';
+    campo(formulario, 'cut').value = libro?.cut ?? '';
     campo(formulario, 'descripcion').value = libro?.descripcion ?? '';
     selectCategoria.value = libro?.categoria?.id
       ? String(libro.categoria.id)
@@ -1676,6 +1681,11 @@ function enlazarEventos() {
       autor: campo(formLibro, 'autor').value.trim(),
       editorial: campo(formLibro, 'editorial').value.trim(),
       anioPublicacion: campo(formLibro, 'anioPublicacion').value.trim() || null,
+      isbn: campo(formLibro, 'isbn').value.trim() || null,
+      edicion: campo(formLibro, 'edicion').value.trim() || null,
+      paisCiudad: campo(formLibro, 'paisCiudad').value.trim() || null,
+      cdd: campo(formLibro, 'cdd').value.trim() || null,
+      cut: campo(formLibro, 'cut').value.trim() || null,
       descripcion: campo(formLibro, 'descripcion').value,
       categoriaId: Number(campo(formLibro, 'categoriaId').value)
     };

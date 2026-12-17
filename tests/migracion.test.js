@@ -8,8 +8,8 @@ import { abrirDb, cerrarDb } from '../src/database/conexion.js';
 import { VERSION_ESQUEMA, inicializarBase } from '../src/database/inicializacion.js';
 
 /**
- * Crea una base con el esquema v1 (solo la tabla estudiantes es distinta en v2)
- * y un estudiante antiguo para comprobar la migración incremental.
+ * Crea una base con el esquema v1 y un estudiante antiguo para comprobar que
+ * las migraciones incrementales (v1 -> v2 -> v3) no pierden datos.
  */
 function crearBaseV1(rutaBase) {
   const db = abrirDb(rutaBase);
@@ -33,7 +33,7 @@ function crearBaseV1(rutaBase) {
   `);
 }
 
-test('una base v1 se migra a v2 sin perder datos y la migración es idempotente', (t) => {
+test('una base v1 se migra a la versión actual sin perder datos y la migración es idempotente', (t) => {
   const carpeta = fs.mkdtempSync(path.join(os.tmpdir(), 'biblioteca-ueea-migracion-'));
   const rutaBase = path.join(carpeta, 'v1.db');
   const storageDir = path.join(carpeta, 'storage');
@@ -57,11 +57,16 @@ test('una base v1 se migra a v2 sin perder datos y la migración es idempotente'
 
   const db = abrirDb(rutaBase);
   assert.equal(db.pragma('user_version', { simple: true }), VERSION_ESQUEMA);
-  assert.equal(VERSION_ESQUEMA, 2);
+  assert.equal(VERSION_ESQUEMA, 3);
 
   const columnas = db.pragma('table_info(estudiantes)').map((columna) => columna.name);
   assert.ok(columnas.includes('nombres'));
   assert.ok(columnas.includes('apellidos'));
+
+  const columnasLibros = db.pragma('table_info(libros)').map((columna) => columna.name);
+  for (const columna of ['isbn', 'edicion', 'pais_ciudad', 'cdd', 'cut']) {
+    assert.ok(columnasLibros.includes(columna), `Debe existir libros.${columna}.`);
+  }
 
   const estudiante = db
     .prepare('SELECT cedula, nombres, apellidos, nombre, curso FROM estudiantes WHERE cedula = ?')
@@ -95,7 +100,7 @@ test('una base v1 se migra a v2 sin perder datos y la migración es idempotente'
 
   // Ejecutar la inicialización otra vez no duplica datos ni falla.
   inicializarBase();
-  assert.equal(db.pragma('user_version', { simple: true }), 2);
+  assert.equal(db.pragma('user_version', { simple: true }), VERSION_ESQUEMA);
   assert.equal(db.prepare('SELECT COUNT(*) AS total FROM estudiantes').get().total, 1);
   assert.equal(db.prepare('SELECT COUNT(*) AS total FROM configuracion').get().total, 6);
   assert.equal(

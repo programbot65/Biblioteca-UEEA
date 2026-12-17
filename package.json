@@ -11,6 +11,7 @@
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
     "test": "node --test --test-concurrency=1",
+    "importar:biblioteca": "node scripts/importar-biblioteca.js",
     "db:init": "node scripts/inicializar.js",
     "db:backup": "node scripts/respaldo.js",
     "admin:crear": "node scripts/crear-admin.js"
@@ -26,5 +27,9 @@
   },
   "allowScripts": {
     "better-sqlite3@13.2.0": true
+  },
+  "devDependencies": {
+    "sharp": "^0.35.6",
+    "xlsx": "^0.18.5"
   }
 }

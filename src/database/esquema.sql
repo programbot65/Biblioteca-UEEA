@@ -19,6 +19,11 @@ CREATE TABLE IF NOT EXISTS libros (
   editorial TEXT,
   anio_publicacion INTEGER CHECK (anio_publicacion IS NULL OR anio_publicacion BETWEEN 1000 AND 2100),
   descripcion TEXT,
+  isbn TEXT,
+  edicion TEXT,
+  pais_ciudad TEXT,
+  cdd TEXT,
+  cut TEXT,
   categoria_id INTEGER NOT NULL REFERENCES categorias(id) ON UPDATE CASCADE ON DELETE RESTRICT,
   portada_ruta TEXT,
   documento_ruta TEXT,
@@ -178,4 +183,4 @@ CREATE INDEX IF NOT EXISTS idx_estudiantes_cedula ON estudiantes(cedula);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_prestamos_ejemplar_activo
   ON prestamos(ejemplar_id) WHERE estado = 'activo';
 
-PRAGMA user_version = 2;
+PRAGMA user_version = 3;

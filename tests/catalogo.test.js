@@ -240,7 +240,12 @@ test('GET /api/libros/:id devuelve la ficha pública del libro', async (t) => {
     ejemplaresTotales: 2,
     ejemplaresDisponibles: 1,
     disponible: true,
-    descripcion: 'Libro de prueba con dos ejemplares: uno disponible y uno prestado.'
+    descripcion: 'Libro de prueba con dos ejemplares: uno disponible y uno prestado.',
+    isbn: null,
+    edicion: null,
+    paisCiudad: null,
+    cdd: null,
+    cut: null
   });
 });
 

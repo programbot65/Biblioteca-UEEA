@@ -11,6 +11,7 @@ storage/documentos/*
 !storage/documentos/.gitkeep
 storage/respaldos/*
 !storage/respaldos/.gitkeep
+storage/importacion/
 
 tests/.tmp/
 *.log

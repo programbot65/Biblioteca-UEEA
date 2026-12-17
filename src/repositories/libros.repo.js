@@ -103,6 +103,11 @@ export function obtenerLibroPorId(id) {
         l.editorial,
         l.anio_publicacion,
         l.descripcion,
+        l.isbn,
+        l.edicion,
+        l.pais_ciudad,
+        l.cdd,
+        l.cut,
         c.id AS categoria_id,
         c.nombre AS categoria_nombre,
         c.descripcion AS categoria_descripcion,
@@ -156,6 +161,11 @@ const SELECT_ADMIN = `
     l.editorial,
     l.anio_publicacion,
     l.descripcion,
+    l.isbn,
+    l.edicion,
+    l.pais_ciudad,
+    l.cdd,
+    l.cut,
     l.categoria_id,
     c.nombre AS categoria_nombre,
     l.portada_ruta,
@@ -270,6 +280,18 @@ export function existeCodigoLibro(codigo, excluirId = null) {
   return Boolean(fila);
 }
 
+export function buscarLibroPorTituloAutor(tituloNormalizado, autorNormalizado) {
+  return (
+    obtenerDb()
+      .prepare('SELECT id FROM libros WHERE titulo_normalizado = ? AND autor_normalizado = ? LIMIT 1')
+      .get(tituloNormalizado, autorNormalizado) ?? null
+  );
+}
+
+export function listarLibrosPorIsbn(isbn) {
+  return obtenerDb().prepare('SELECT id, titulo, autor FROM libros WHERE isbn = ?').all(isbn);
+}
+
 export function crearLibro({
   codigo,
   titulo,
@@ -279,14 +301,20 @@ export function crearLibro({
   editorial,
   anioPublicacion,
   descripcion,
+  isbn,
+  edicion,
+  paisCiudad,
+  cdd,
+  cut,
   categoriaId
 }) {
   const resultado = obtenerDb()
     .prepare(`
       INSERT INTO libros (
         codigo, titulo, titulo_normalizado, autor, autor_normalizado,
-        editorial, anio_publicacion, descripcion, categoria_id, activo
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
+        editorial, anio_publicacion, descripcion, isbn, edicion, pais_ciudad, cdd, cut,
+        categoria_id, activo
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)
     `)
     .run(
       codigo,
@@ -297,6 +325,11 @@ export function crearLibro({
       editorial,
       anioPublicacion,
       descripcion,
+      isbn,
+      edicion,
+      paisCiudad,
+      cdd,
+      cut,
       categoriaId
     );
 
@@ -314,6 +347,11 @@ export function actualizarLibro(
     editorial,
     anioPublicacion,
     descripcion,
+    isbn,
+    edicion,
+    paisCiudad,
+    cdd,
+    cut,
     categoriaId
   }
 ) {
@@ -328,6 +366,11 @@ export function actualizarLibro(
              editorial = ?,
              anio_publicacion = ?,
              descripcion = ?,
+             isbn = ?,
+             edicion = ?,
+             pais_ciudad = ?,
+             cdd = ?,
+             cut = ?,
              categoria_id = ?,
              actualizado_en = datetime('now')
        WHERE id = ?
@@ -341,6 +384,11 @@ export function actualizarLibro(
       editorial,
       anioPublicacion,
       descripcion,
+      isbn,
+      edicion,
+      paisCiudad,
+      cdd,
+      cut,
       categoriaId,
       id
     );
